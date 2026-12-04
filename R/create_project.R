@@ -7,7 +7,7 @@
 #' @importFrom assertthat assert_that is.flag is.string noNA
 #' @importFrom citeme ask_keywords ask_language ask_yes_no get_token
 #' @importFrom citeme new_org_list org_list org_list_from_url path_
-#' @importFrom citeme select_license ssh_http
+#' @importFrom citeme project_maintainer select_license ssh_http
 #' @family setup
 create_project <- function(path, project) {
   assert_that(is.string(path), noNA(path), file_test("-d", path))
