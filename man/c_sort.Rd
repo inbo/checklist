@@ -19,7 +19,6 @@ Setting the locale before sorting ensures a stable sorting order
 }
 \seealso{
 Other utils:
-\code{\link[=ask_rightsholder_funder]{ask_rightsholder_funder()}},
 \code{\link[=create_hexsticker]{create_hexsticker()}},
 \code{\link[=execshell]{execshell()}},
 \code{\link[=install_pak]{install_pak()}},

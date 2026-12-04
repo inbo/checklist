@@ -4,7 +4,6 @@ S3method(print,checklist_language)
 S3method(print,checklist_spelling)
 export(add_agents)
 export(add_issue_templates)
-export(ask_rightsholder_funder)
 export(c_sort)
 export(check_cran)
 export(check_description)
@@ -61,7 +60,6 @@ importFrom(citeme,
   cache_org,
   citation_meta,
   coalesce,
-  get_available_organisations,
   get_token,
   individual2badge,
   individual2df,
@@ -69,13 +67,13 @@ importFrom(citeme,
   is_tracked_not_modified,
   license_local_remote,
   menu_first,
-  new_org_item,
   new_org_list,
   org_list,
   org_list_from_url,
   path_,
   select_individual,
   select_license,
+  select_rightsholder_funder,
   ssh_http,
   validate_language
 )

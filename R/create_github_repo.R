@@ -1,3 +1,4 @@
+#' @importFrom citeme get_token
 create_github_repo <- function(git) {
   stopifnot(
     "`git` must be a character" = is.character(git),
