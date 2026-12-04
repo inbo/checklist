@@ -176,7 +176,7 @@ setup_package <- function(path = ".") {
     dir.create(recursive = TRUE, showWarnings = FALSE)
   insert_file(
     repo = path,
-    filename = "check_on_main.yml",
+    filename = "checklist.yml",
     template = "package_template",
     target = path_(".github", "workflows")
   )

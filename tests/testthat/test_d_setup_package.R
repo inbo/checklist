@@ -62,7 +62,7 @@ test_that("setup_package() works", {
       "workflows",
       c(
         "check_on_different_r_os.yml",
-        "check_on_main.yml"
+        "checklist.yml"
       )
     ),
     path_("pkgdown", "extra.css"),

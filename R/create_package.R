@@ -180,7 +180,7 @@ create_package <- function(package, path = ".") {
   dir.create(path_(path, target), recursive = TRUE, showWarnings = FALSE)
   insert_file(
     repo = repo,
-    filename = "check_on_main.yml",
+    filename = "checklist.yml",
     template = "package_template",
     target = target
   )

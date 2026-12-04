@@ -10,7 +10,7 @@ developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.re
 ![GitHub](https://img.shields.io/github/license/inbo/checklist)
 [![Release](https://img.shields.io/github/release/inbo/checklist.svg)](https://github.com/inbo/checklist/releases)
 [![R build
-status](https://github.com/inbo/checklist/actions/workflows/check_on_main.yml/badge.svg)](https://github.com/inbo/checklist/actions)
+status](https://github.com/inbo/checklist/actions/workflows/checklist.yml/badge.svg)](https://github.com/inbo/checklist/actions)
 ![r-universe
 name](https://inbo.r-universe.dev/badges/:name?color=c04384)
 ![r-universe package](https://inbo.r-universe.dev/badges/checklist)
