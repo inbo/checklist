@@ -12,7 +12,8 @@
 #' Defaults to `"."`.
 #' @export
 #' @importFrom assertthat assert_that
-#' @importFrom citeme ask_language individual2badge individual2df org_list path_
+#' @importFrom citeme ask_language create_readme individual2badge individual2df
+#' @importFrom citeme org_list path_
 #' @importFrom desc desc
 #' @importFrom gert git_add git_remote_list git_rm
 #' @importFrom utils file_test

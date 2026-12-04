@@ -10,8 +10,9 @@
 #' @param path Where to create the package directory.
 #' @export
 #' @importFrom assertthat assert_that is.flag is.string noNA
-#' @importFrom citeme ask_keywords ask_language individual2badge individual2df
-#' @importFrom citeme path_ org_list org_list_from_url select_license ssh_http
+#' @importFrom citeme ask_keywords ask_language create_readme individual2badge
+#' @importFrom citeme individual2df org_list org_list_from_url  path_
+#' @importFrom citeme select_license ssh_http
 #' @importFrom desc description
 #' @importFrom gert git_add git_init
 #' @importFrom tools toTitleCase

@@ -6,7 +6,8 @@
 #' @param path the project root folder
 #' @export
 #' @importFrom assertthat assert_that is.string
-#' @importFrom citeme ask_language ask_yes_no org_list org_list_from_url path_
+#' @importFrom citeme ask_language ask_yes_no create_readme org_list
+#' @importFrom citeme org_list_from_url path_
 #' @family setup
 setup_project <- function(path = ".") {
   assert_that(is.string(path), file_test("-d", path))

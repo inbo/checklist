@@ -5,8 +5,8 @@
 #' @param project The name of the project.
 #' @export
 #' @importFrom assertthat assert_that is.flag is.string noNA
-#' @importFrom citeme ask_keywords ask_language ask_yes_no get_token
-#' @importFrom citeme new_org_list org_list org_list_from_url path_
+#' @importFrom citeme ask_keywords ask_language ask_yes_no create_readme
+#' @importFrom citeme get_token new_org_list org_list org_list_from_url path_
 #' @importFrom citeme project_maintainer select_license ssh_http
 #' @family setup
 create_project <- function(path, project) {
