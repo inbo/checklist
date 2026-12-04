@@ -11,7 +11,7 @@
 #' @export
 #' @importFrom assertthat assert_that is.flag is.string noNA
 #' @importFrom citeme ask_keywords ask_language individual2badge individual2df
-#' @importFrom citeme org_list org_list_from_url select_license ssh_http
+#' @importFrom citeme path_ org_list org_list_from_url select_license ssh_http
 #' @importFrom desc description
 #' @importFrom gert git_add git_init
 #' @importFrom tools toTitleCase
@@ -217,6 +217,7 @@ on_failure(valid_package_name) <- function(call, env) {
   paste(deparse(call$x), "is not a valid package name.")
 }
 
+#' @importFrom citeme path_
 #' @importFrom gert git_add
 insert_file <- function(repo, filename, template, target = ".", new_name) {
   if (missing(new_name)) {

@@ -91,6 +91,7 @@ create_hexsticker <- function(
 }
 
 #' @importFrom assertthat assert_that is.string
+#' @importFrom citeme path_
 #' @importFrom graphics plot.new text
 #' @importFrom grDevices dev.off svg
 string2svg <- function(string) {

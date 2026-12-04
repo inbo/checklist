@@ -1,3 +1,4 @@
+#' @importFrom citeme path_
 restore_roxygen2 <- function(x = ".", quiet = TRUE) {
   requireNamespace("pak")
   x <- read_checklist(x)

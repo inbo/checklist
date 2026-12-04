@@ -3,6 +3,7 @@
 #' @inheritParams gert::git_fetch
 #' @export
 #' @importFrom assertthat assert_that
+#' @importFrom citeme path_
 #' @importFrom desc desc
 #' @importFrom gert git_add git_branch git_branch_checkout git_branch_exists
 #' @importFrom gert git_commit git_rm git_status

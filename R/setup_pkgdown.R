@@ -1,3 +1,4 @@
+#' @importFrom citeme path_
 setup_pkgdown <- function(x = ".", org, lang) {
   x <- read_checklist(x = x)
   stopifnot("setup_pkgdown() is only relevant for packages" = x$package)

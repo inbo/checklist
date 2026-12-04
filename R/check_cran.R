@@ -142,6 +142,7 @@ clean_incoming <- function(issues) {
   return(issues)
 }
 
+#' @importFrom citeme path_
 check_test <- function(package_path, quiet = FALSE) {
   quiet_cat("Checking unit tests\n", quiet = quiet)
   test_folder <- path_(package_path, "tests")

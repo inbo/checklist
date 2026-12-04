@@ -199,6 +199,7 @@ extract_dirs <- function(path) {
   return(dirs)
 }
 
+#' @importFrom citeme path_
 #' @importFrom gert git_ls
 list_project_files <- function(path) {
   if (is_repository(path) && nrow(git_ls(repo = path)) > 0) {

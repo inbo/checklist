@@ -1,5 +1,5 @@
 #' @importFrom assertthat assert_that
-#' @importFrom citeme ask_url cache_org menu_first ssh_http
+#' @importFrom citeme ask_url cache_org menu_first path_ ssh_http
 #' @importFrom tools R_user_dir
 #' @importFrom utils menu
 #' @importFrom yaml read_yaml write_yaml
@@ -46,7 +46,7 @@ preferred_protocol <- function() {
   )
 }
 
-#' @importFrom citeme ask_yes_no
+#' @importFrom citeme ask_yes_no path_
 renv_activate <- function(path, use_renv) {
   if (file_test("-f", path_(path, "renv.lock"))) {
     return(invisible(NULL))

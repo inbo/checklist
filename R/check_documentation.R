@@ -46,7 +46,7 @@
 #' @inheritParams read_checklist
 #' @inheritParams rcmdcheck::rcmdcheck
 #' @export
-#' @importFrom citeme is_tracked_not_modified
+#' @importFrom citeme is_tracked_not_modified path_
 #' @importFrom devtools build_readme document
 #' @importFrom gert git_status
 #' @importFrom utils data

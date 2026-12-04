@@ -11,6 +11,7 @@
 #' @inheritParams read_checklist
 #' @export
 #' @importFrom assertthat assert_that
+#' @importFrom citeme path_
 #' @importFrom gert git_config git_config_set git_info git_tag_create
 #' @importFrom gert git_tag_list
 #' @importFrom withr defer

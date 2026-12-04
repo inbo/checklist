@@ -1,6 +1,7 @@
 #' Add words to custom dictionaries
 #' @param issues The output of `check_spelling()`.
 #' @export
+#' @importFrom citeme path_
 #' @family both
 custom_dictionary <- function(issues) {
   assert_that(inherits(issues, "checklist"))

@@ -1,6 +1,7 @@
 #' Add issue and pull request templates
 #' @inheritParams read_checklist
 #' @export
+#' @importFrom citeme path_
 #' @family both
 add_issue_templates <- function(x) {
   x <- read_checklist(x)

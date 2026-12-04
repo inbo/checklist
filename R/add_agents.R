@@ -1,6 +1,7 @@
 #' Add AI agents
 #' @inheritParams read_checklist
 #' @export
+#' @importFrom citeme path_
 #' @family both
 add_agents <- function(x) {
   x <- read_checklist(x)

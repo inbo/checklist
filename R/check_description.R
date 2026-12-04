@@ -24,7 +24,7 @@
 #'
 #' @inheritParams read_checklist
 #' @importFrom assertthat assert_that
-#' @importFrom citeme citation_meta
+#' @importFrom citeme citation_meta path_
 #' @importFrom desc description
 #' @importFrom gert git_branch_list git_commit_id git_diff git_info
 #' @importFrom gert git_log git_stat_files git_status

@@ -93,7 +93,7 @@ list_missing_packages <- function(x = ".") {
   required_packages[!required_packages %in% installed_packages]
 }
 
-#' @importFrom citeme org_list
+#' @importFrom citeme path_ org_list
 select_lintr_file <- function(x) {
   if (!is_repository(x)) {
     return(local_or_default_lintr(x))

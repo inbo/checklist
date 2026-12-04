@@ -1,12 +1,12 @@
 checklist:::add_words(
   words = c(),
-  dictionary = checklist:::path_("inst", "spelling", "inbo")
+  dictionary = citeme::path_("inst", "spelling", "inbo")
 )
 checklist:::add_words(
   words = c("variantie"),
-  dictionary = checklist:::path_("inst", "spelling", "stats_nl")
+  dictionary = citeme::path_("inst", "spelling", "stats_nl")
 )
 checklist:::add_words(
   words = c(),
-  dictionary = checklist:::path_("inst", "spelling", "stats_en")
+  dictionary = citeme::path_("inst", "spelling", "stats_en")
 )
