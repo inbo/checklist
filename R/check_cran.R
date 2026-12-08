@@ -143,6 +143,7 @@ clean_incoming <- function(issues) {
 }
 
 #' @importFrom citeme path_
+#' @importFrom withr with_dir
 check_test <- function(package_path, quiet = FALSE) {
   quiet_cat("Checking unit tests\n", quiet = quiet)
   test_folder <- path_(package_path, "tests")
@@ -155,11 +156,27 @@ check_test <- function(package_path, quiet = FALSE) {
     display_message("No tests found", verbose = !quiet)
     return(character(0))
   }
-  path_(test_folder, test_files) |>
-    sprintf(fmt = "Rscript --vanilla %s") |>
-    paste(collapse = "\n") |>
-    sprintf(fmt = "cd %2$s\n%1$s", test_folder) -> test_command
-  test_output <- try(system(test_command, intern = TRUE))
+  rscript <- file.path(R.home("bin"), "Rscript")
+  # Run each test file in a separate R process from within the `tests` folder.
+  # Avoid a shell `cd` because `system()` does not use a shell on Windows.
+  # A failing test file returns a non-zero exit status, which `system2()`
+  # reports as a warning; the output is inspected below instead.
+  test_output <- try(
+    with_dir(test_folder, {
+      lapply(test_files, function(f) {
+        suppressWarnings(
+          system2(
+            rscript,
+            c("--vanilla", shQuote(f)),
+            stdout = TRUE,
+            stderr = TRUE
+          )
+        )
+      }) |>
+        unlist()
+    }),
+    silent = TRUE
+  )
   if (inherits(test_output, "try-error")) {
     display_message("unit test Try error", verbose = !quiet)
     return("unit test try error. please contact the package maintainer.")

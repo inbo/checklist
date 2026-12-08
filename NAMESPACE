@@ -171,6 +171,7 @@ importFrom(utils,
 )
 importFrom(withr,
   defer,
+  with_dir,
   with_path
 )
 importFrom(yaml,
