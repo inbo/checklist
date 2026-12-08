@@ -83,6 +83,8 @@ In case of a previous set-up, it will take that into account.
             - activate "Require status checks to pass before merging"
                 - search and select "check project with checklist"
                 - activate Require "branches to be up to date before merging"
+- Optionally, set up the integration with Zenodo and ORCID to get a DOI for every release of the project.
+  See `vignette("zenodo", package = "checklist")` for more details.
 
 # Failing checks in the GitHub Action
 
