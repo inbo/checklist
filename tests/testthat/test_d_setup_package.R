@@ -90,7 +90,10 @@ test_that("setup_package() works", {
   path_(path, package, "README.md") |>
     readLines() -> old_readme
   expect_equal(length(grep("10.5281/zenodo.8063503", old_readme)), 0)
-  expect_null(add_badges(path_(path, package), doi = "10.5281/zenodo.8063503"))
+  expect_null(citeme::add_badges(
+    path_(path, package),
+    doi = "10.5281/zenodo.8063503"
+  ))
   path_(path, package, "README.md") |>
     readLines() -> new_readme
   expect_equal(length(grep("10.5281/zenodo.8063503", new_readme)), 1)

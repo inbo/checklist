@@ -82,7 +82,6 @@ test_that("create_package() works", {
   )
   expect_true(all(file_test("-f", path_(path, package, new_files))))
   expect_false(file_test("-f", path_(path, package, "man", "dummy.Rd")))
-  expect_false(file_test("-f", path_(path, package, "README.md")))
 
   old_checklist <- read_checklist(path_(path, package))
 
@@ -109,7 +108,6 @@ test_that("create_package() works", {
   expect_true(file_test("-f", path_(path, package, ".zenodo.json")))
   expect_true(file_test("-f", path_(path, package, "CITATION.cff")))
   expect_true(file_test("-f", path_(path, package, "man", "dummy.Rd")))
-  expect_true(file_test("-f", path_(path, package, "README.md")))
 
   devtools::install(
     pkg = path_(path, package),
