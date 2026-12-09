@@ -139,7 +139,7 @@ create_package <- function(package, path = ".") {
     writeLines(path_(path, "NEWS.md"))
   git_add("NEWS.md", repo = repo)
 
-  # add README.Rmd
+  # add README.md
   create_readme(
     path = path,
     org = org,
@@ -152,7 +152,7 @@ create_package <- function(package, path = ".") {
     license = license,
     type = "package"
   )
-  git_add("README.Rmd", repo = repo)
+  git_add("README.md", repo = repo)
 
   # add LICENSE.md
   set_license(x, license = license, org = org)

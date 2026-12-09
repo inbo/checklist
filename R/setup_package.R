@@ -132,7 +132,7 @@ setup_package <- function(path = ".") {
     git_add("NEWS.md", force = TRUE, repo = path)
   }
 
-  # add README.Rmd
+  # add README.md
   org <- org_list$new()$read(path)
   create_readme(
     path = path,
@@ -147,7 +147,7 @@ setup_package <- function(path = ".") {
     lang = x$default,
     type = "package"
   )
-  git_add("README.Rmd", force = TRUE, repo = path)
+  git_add("README.md", force = TRUE, repo = path)
 
   # add LICENSE.md
   set_license(path, org = org, license = descript$get_field("License"))

@@ -84,16 +84,16 @@ test_that("check_spelling() on a package", {
   git_add(path_("man", "dummy.Rd"), repo = path_(path, package))
   writeLines(
     c(
-      readLines(path_(path, package, "README.Rmd")),
+      readLines(path_(path, package, "README.md")),
       "<!-- spell-check: ignore:start -->",
       "<!-- spell-check: ignore:end -->",
       "<script>",
       "</script>",
       "\\"
     ),
-    path_(path, package, "README.Rmd")
+    path_(path, package, "README.md")
   )
-  git_add(path_("README.Rmd"), repo = path_(path, package))
+  git_add(path_("README.md"), repo = path_(path, package))
   writeLines(
     c("junk <- function(x) {", "  return(x)", "}"),
     path_(path, package, "R", "junk.R")

@@ -66,7 +66,7 @@ test_that("create_package() works", {
     "DESCRIPTION",
     "LICENSE.md",
     "NEWS.md",
-    "README.Rmd",
+    "README.md",
     paste0(package, ".Rproj"),
     path_(".github", c("CODE_OF_CONDUCT.md", "CONTRIBUTING.md")),
     path_(

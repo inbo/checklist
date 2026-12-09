@@ -25,7 +25,7 @@ guidelines with GPL-3 or MIT license.
 \item an RStudio project file
 \item a local git repository
 \item an initial \code{NEWS.md} file
-\item a template for an \code{README.Rmd}
+\item a template for an \code{README.md}
 \item set-up for automated checks and releases of the package using GitHub
 Actions.
 \item a code of conduct and contributing guidelines.
