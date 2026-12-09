@@ -198,17 +198,3 @@ extract_dirs <- function(path) {
   })
   return(dirs)
 }
-
-#' @importFrom citeme path_
-#' @importFrom gert git_ls
-list_project_files <- function(path) {
-  if (is_repository(path) && nrow(git_ls(repo = path)) > 0) {
-    files <- git_ls(repo = path)$path
-    dirs <- unique(unlist(lapply(files, extract_dirs)))
-  } else {
-    dirs <- list.dirs(path, recursive = TRUE, full.names = FALSE)
-    files <- list.files(path, recursive = TRUE, all.files = TRUE)
-  }
-  files <- files[!vapply(path_(path, files), is_symlink, logical(1))]
-  return(list(files = files, dirs = dirs))
-}
