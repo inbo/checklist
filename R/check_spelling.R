@@ -170,7 +170,7 @@ spelling_check <- function(text, filename, wordlist, raw_text = text) {
         text = text,
         i = i,
         FUN = function(word, text, i) {
-          detect <- gregexpr(spelling_clean_problem(word), text[i])[[1]]
+          detect <- gregexpr(spelling_clean_problem(word), spelling_clean_problem(text[i]))[[1]]
           if (min(detect) == -1) {
             return(list(data.frame(
               line = integer(0),
