@@ -21,6 +21,11 @@ or use a different language.
 Have a look at \code{vignette("spelling", package = "checklist")} for more
 details.
 }
+\details{
+This function uses the \code{hunspell} package to check for spelling mistakes.
+In case you need to use more languages, see the \code{hunspell} documentation on
+how to install additional dictionaries.
+}
 \seealso{
 Other both:
 \code{\link[=add_agents]{add_agents()}},

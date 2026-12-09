@@ -7,6 +7,10 @@
 #' or use a different language.
 #' Have a look at `vignette("spelling", package = "checklist")` for more
 #' details.
+#'
+#' This function uses the `hunspell` package to check for spelling mistakes.
+#' In case you need to use more languages, see the `hunspell` documentation on
+#' how to install additional dictionaries.
 #' @inheritParams read_checklist
 #' @inheritParams check_package
 #' @export
