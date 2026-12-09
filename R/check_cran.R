@@ -17,7 +17,7 @@
 #' @importFrom gert git_ahead_behind git_branch_exists git_info
 #' @importFrom rmarkdown pandoc_exec
 #' @importFrom rcmdcheck rcmdcheck
-#' @importFrom withr defer with_path
+#' @importFrom withr defer with_envvar with_path
 #' @export
 #' @family package
 check_cran <- function(x = ".", quiet = FALSE, time_out = 30) {
@@ -62,16 +62,33 @@ check_cran <- function(x = ".", quiet = FALSE, time_out = 30) {
   if (!clock_is_available) {
     Sys.setenv("_R_CHECK_SYSTEM_CLOCK_" = 0)
   }
-  check_output <- with_path(
-    dirname(pandoc_exec()),
-    rcmdcheck(
-      path = x$get_path,
-      args = c("--timings", "--as-cran", "--no-manual", "--no-tests"),
-      error_on = "never",
-      quiet = quiet,
-      timeout = Inf
+  # `_R_CHECK_TESTS_NLINES_ = 0` makes `R CMD check` report the complete
+  # output of failing tests instead of only the last 13 lines.
+  # This helps to diagnose failures that only occur in CI.
+  check_output <- with_envvar(
+    c("_R_CHECK_TESTS_NLINES_" = "0"),
+    with_path(
+      dirname(pandoc_exec()),
+      rcmdcheck(
+        path = x$get_path,
+        args = c("--timings", "--as-cran", "--no-manual"),
+        error_on = "never",
+        quiet = quiet,
+        timeout = Inf
+      )
     )
   )
+  # Display the full output of every failing test file.
+  # `test_fail` is a named list with the content of the `.Rout.fail` files.
+  for (test_file in names(check_output$test_fail)) {
+    display_message(
+      c(
+        sprintf("\n== Output of failing tests in `%s` ==\n", test_file),
+        check_output$test_fail[[test_file]]
+      ),
+      verbose = !quiet
+    )
+  }
   main_branch <- ifelse(
     is.na(git_info(repo = x$get_path)$head),
     "none",
@@ -110,7 +127,7 @@ Days since last update: [0-9]+",
   check_output$warnings <- gsub(" \\[\\d+s\\]", "", check_output$warnings)
   check_output$notes <- gsub(" \\[\\d+s\\]", "", check_output$notes)
   x$add_rcmdcheck(
-    errors = c(check_output$errors, check_test(x$get_path)),
+    errors = check_output$errors,
     warnings = check_output$warnings,
     notes = check_output$notes
   )
@@ -140,56 +157,4 @@ clean_incoming <- function(issues) {
     } # nocov end
   }
   return(issues)
-}
-
-#' @importFrom citeme path_
-#' @importFrom withr with_dir
-check_test <- function(package_path, quiet = FALSE) {
-  quiet_cat("Checking unit tests\n", quiet = quiet)
-  test_folder <- path_(package_path, "tests")
-  if (!dir.exists(test_folder)) {
-    display_message("No tests found", verbose = !quiet)
-    return(character(0))
-  }
-  test_files <- list.files(test_folder, pattern = "\\.R$", ignore.case = TRUE)
-  if (length(test_files) == 0) {
-    display_message("No tests found", verbose = !quiet)
-    return(character(0))
-  }
-  rscript <- file.path(R.home("bin"), "Rscript")
-  # Run each test file in a separate R process from within the `tests` folder.
-  # Avoid a shell `cd` because `system()` does not use a shell on Windows.
-  # A failing test file returns a non-zero exit status, which `system2()`
-  # reports as a warning; the output is inspected below instead.
-  test_output <- try(
-    with_dir(test_folder, {
-      lapply(test_files, function(f) {
-        suppressWarnings(
-          system2(
-            rscript,
-            c("--vanilla", shQuote(f)),
-            stdout = TRUE,
-            stderr = TRUE
-          )
-        )
-      }) |>
-        unlist()
-    }),
-    silent = TRUE
-  )
-  if (inherits(test_output, "try-error")) {
-    display_message("unit test Try error", verbose = !quiet)
-    return("unit test try error. please contact the package maintainer.")
-  } else {
-    grep("Rout.fail", test_output) |>
-      paste(collapse = ", ") |>
-      cat()
-  }
-  test_output <- paste(test_output, collapse = "\n")
-
-  if (!grepl("Failed tests", test_output)) {
-    test_output <- character(0)
-  }
-  display_message(test_output, verbose = !quiet)
-  return(test_output)
 }
