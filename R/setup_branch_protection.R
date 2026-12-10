@@ -1,5 +1,11 @@
 #' Protect the default branch on GitHub
 #'
+#' Creates or updates a ruleset protecting the default branch of a GitHub
+#' repository.
+#' The GitHub token is retrieved with `citeme::get_token()`.
+#' The function skips the setup with a message when the repository is not on
+#' GitHub or when no token is available.
+#'
 #' @param git the url of the repo.
 #' @param package logical, whether the repo is a package or not.
 #' If `TRUE`, the default branch protection ruleset will be set for packages,
@@ -8,6 +14,10 @@
 #' @return `TRUE` in case not a GitHub repository, or if the ruleset was
 #' successfully activated.
 #' @export
+#' @examples
+#' \dontrun{
+#'   setup_branch_protection("https://github.com/owner/repo")
+#' }
 #' @family setup
 #' @importFrom citeme get_token
 setup_branch_protection <- function(git, package = TRUE) {

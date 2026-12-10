@@ -1,9 +1,21 @@
 #' Initialise a new R project
 #'
 #' This function creates a new RStudio project with `checklist` functionality.
+#' It adds a `README.md` to the project.
+#'
+#' When the remote is on GitHub and a GitHub token is available, the function
+#' creates the GitHub repository and protects its default branch with
+#' `setup_branch_protection()`.
+#' Without a token, these GitHub steps are skipped.
+#'
 #' @param path The folder in which to create the project as a folder.
 #' @param project The name of the project.
 #' @export
+#' @return Invisible `NULL`, called for its side effects.
+#' @examples
+#' \dontrun{
+#'   create_project(tempdir(), "myproject")
+#' }
 #' @importFrom assertthat assert_that is.flag is.string noNA
 #' @importFrom citeme ask_keywords ask_language ask_yes_no create_readme
 #' @importFrom citeme get_token new_org_list org_list org_list_from_url path_

@@ -3,6 +3,9 @@
 #' Setting the locale before sorting ensures a stable sorting order
 #' @inheritParams base::sort
 #' @export
+#' @return The sorted version of `x`, sorted in the C locale.
+#' @examples
+#' c_sort(c("b", "A", "a", "B"))
 #' @importFrom withr defer
 #' @family utils
 c_sort <- function(x, ...) {

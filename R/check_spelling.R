@@ -14,6 +14,11 @@
 #' @inheritParams read_checklist
 #' @inheritParams check_package
 #' @export
+#' @return A `checklist` object.
+#' @examples
+#' \dontrun{
+#'   check_spelling(tempdir())
+#' }
 #' @importFrom assertthat assert_that is.flag noNA
 #' @importFrom citeme path_
 #' @importFrom tools loadPkgRdMacros loadRdMacros
@@ -170,7 +175,10 @@ spelling_check <- function(text, filename, wordlist, raw_text = text) {
         text = text,
         i = i,
         FUN = function(word, text, i) {
-          detect <- gregexpr(spelling_clean_problem(word), spelling_clean_problem(text[i]))[[1]]
+          detect <- gregexpr(
+            spelling_clean_problem(word),
+            spelling_clean_problem(text[i])
+          )[[1]]
           if (min(detect) == -1) {
             return(list(data.frame(
               line = integer(0),

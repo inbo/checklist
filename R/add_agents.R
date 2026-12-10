@@ -1,6 +1,11 @@
 #' Add AI agents
 #' @inheritParams read_checklist
 #' @export
+#' @return Invisible `NULL`, called for its side effects.
+#' @examples
+#' \dontrun{
+#'   add_agents(tempdir())
+#' }
 #' @importFrom citeme path_
 #' @family both
 add_agents <- function(x) {

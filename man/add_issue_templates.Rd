@@ -10,8 +10,16 @@ add_issue_templates(x)
 \item{x}{Either a \code{checklist} object or a path to the source code.
 Defaults to \code{.}.}
 }
+\value{
+Invisible \code{NULL}, called for its side effects.
+}
 \description{
 Add issue and pull request templates
+}
+\examples{
+\dontrun{
+  add_issue_templates(tempdir())
+}
 }
 \seealso{
 Other both:

@@ -33,6 +33,9 @@ connection.
 If the world clock API is not available, the system clock will be used
 without a warning, but the check will be less reliable.}
 }
+\value{
+An invisible \code{checklist} object.
+}
 \description{
 A convenience function that runs all packages related tests in sequence.
 The details section lists the relevant functions.
@@ -50,6 +53,11 @@ List of checks in order:
 \item \code{check_filename()}
 \item \code{check_description()}
 \item \code{check_documentation()}
+}
+}
+\examples{
+\dontrun{
+  check_package(tempdir())
 }
 }
 \seealso{

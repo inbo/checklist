@@ -10,8 +10,16 @@ add_agents(x)
 \item{x}{Either a \code{checklist} object or a path to the source code.
 Defaults to \code{.}.}
 }
+\value{
+Invisible \code{NULL}, called for its side effects.
+}
 \description{
 Add AI agents
+}
+\examples{
+\dontrun{
+  add_agents(tempdir())
+}
 }
 \seealso{
 Other both:

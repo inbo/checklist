@@ -19,9 +19,17 @@ this search, provide the filepath protected with \code{\link[=I]{I()}}. When usi
 parameter, always explicitly call by name (i.e. \verb{repo = }) because future
 versions of gert may have additional parameters.}
 }
+\value{
+Invisible \code{NULL}, called for its side effects.
+}
 \description{
 This functions first runs \code{clean_git()}.
 Then it creates the new branch from the (updated) main branch.
+}
+\examples{
+\dontrun{
+  new_branch("feature", repo = tempdir())
+}
 }
 \seealso{
 Other git:

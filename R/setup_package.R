@@ -11,6 +11,11 @@
 #' @param path The path to the package.
 #' Defaults to `"."`.
 #' @export
+#' @return Invisible `NULL`, called for its side effects.
+#' @examples
+#' \dontrun{
+#'   setup_package(tempdir())
+#' }
 #' @importFrom assertthat assert_that
 #' @importFrom citeme ask_language create_readme individual2badge individual2df
 #' @importFrom citeme org_list path_

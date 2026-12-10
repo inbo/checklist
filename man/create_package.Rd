@@ -11,12 +11,20 @@ create_package(package, path = ".")
 
 \item{path}{Where to create the package directory.}
 }
+\value{
+Invisible \code{NULL}, called for its side effects.
+}
 \description{
 Creates a package template in a new folder.
 Use this function when you want to start a new package.
 Please DO READ \code{vignette("getting_started")} before running this function.
 }
 \details{
+When the remote is on GitHub and a GitHub token is available, the function
+creates the GitHub repository and protects its default branch with
+\code{setup_branch_protection()}.
+Without a token, these GitHub steps are skipped.
+
 What you get with a checklist setup:
 \itemize{
 \item minimal folder structure and files required for an R package using INBO
@@ -29,6 +37,11 @@ guidelines with GPL-3 or MIT license.
 Actions.
 \item a code of conduct and contributing guidelines.
 \item the set-up for a \code{pkgdown} website using the INBO corporate identity.
+}
+}
+\examples{
+\dontrun{
+  create_package("mypackage", tempdir())
 }
 }
 \seealso{

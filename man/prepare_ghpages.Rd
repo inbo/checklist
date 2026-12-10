@@ -12,8 +12,17 @@ Defaults to \code{.}.}
 
 \item{verbose}{display some progress info while downloading}
 }
+\value{
+Invisible \code{TRUE} when the \code{gh-pages} branch was created.
+Invisible \code{FALSE} when the \code{gh-pages} branch already exists.
+}
 \description{
 Prepare a \code{gh-pages} branch with a place holder page
+}
+\examples{
+\dontrun{
+  prepare_ghpages(tempdir())
+}
 }
 \seealso{
 Other setup:

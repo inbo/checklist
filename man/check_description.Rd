@@ -10,6 +10,9 @@ check_description(x = ".")
 \item{x}{Either a \code{checklist} object or a path to the source code.
 Defaults to \code{.}.}
 }
+\value{
+A \code{checklist} object.
+}
 \description{
 The \code{DESCRIPTION} file contains the most important meta-data of the package.
 A good \code{DESCRIPTION} is tidy, has a meaningful version number, full
@@ -35,6 +38,11 @@ Furthermore we check the author information.
 }
 
 We check the license through \code{check_license()}.
+}
+\examples{
+\dontrun{
+  check_description(tempdir())
+}
 }
 \seealso{
 Other package:

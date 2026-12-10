@@ -10,6 +10,12 @@
 #' @param path The path to the project.
 #' Defaults to `"."`.
 #' @export
+#' @return Defunct.
+#' The function always signals an error.
+#' @examples
+#' \dontrun{
+#'   setup_source()
+#' }
 #' @family setup
 setup_source <- function(path = ".") {
   # nocov start

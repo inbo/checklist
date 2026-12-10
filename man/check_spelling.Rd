@@ -12,6 +12,9 @@ Defaults to \code{.}.}
 
 \item{quiet}{Whether to print check output during checking.}
 }
+\value{
+A \code{checklist} object.
+}
 \description{
 This function checks by default any markdown (\code{.md}) or Rmarkdown (\code{.Rmd})
 file found within the project.
@@ -25,6 +28,11 @@ details.
 This function uses the \code{hunspell} package to check for spelling mistakes.
 In case you need to use more languages, see the \code{hunspell} documentation on
 how to install additional dictionaries.
+}
+\examples{
+\dontrun{
+  check_spelling(tempdir())
+}
 }
 \seealso{
 Other both:

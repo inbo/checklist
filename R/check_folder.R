@@ -36,6 +36,11 @@
 #' @inheritParams read_checklist
 #' @family project
 #' @export
+#' @return A `checklist` object.
+#' @examples
+#' \dontrun{
+#'   check_folder(tempdir())
+#' }
 check_folder <- function(x = ".") {
   x <- read_checklist(x = x)
   if (x$package) {

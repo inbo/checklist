@@ -43,6 +43,11 @@
 #' @inheritParams read_checklist
 #' @importFrom yaml write_yaml
 #' @export
+#' @return Invisible `NULL`, called for its side effects.
+#' @examples
+#' \dontrun{
+#'   write_checklist(tempdir())
+#' }
 #' @family both
 write_checklist <- function(x = ".") {
   x <- suppressMessages(read_checklist(x = x))

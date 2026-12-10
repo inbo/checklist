@@ -10,6 +10,9 @@ setup_package(path = ".")
 \item{path}{The path to the package.
 Defaults to \code{"."}.}
 }
+\value{
+Invisible \code{NULL}, called for its side effects.
+}
 \description{
 Use this function when you have an existing package and you want to use the
 checklist functionality.
@@ -30,6 +33,11 @@ guidelines with GPL-3 or MIT license.
 Actions.
 \item a code of conduct and contributing guidelines.
 \item the set-up for a \code{pkgdown} website using the INBO corporate identity.
+}
+}
+\examples{
+\dontrun{
+  setup_package(tempdir())
 }
 }
 \seealso{

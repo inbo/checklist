@@ -13,6 +13,9 @@ Defaults to \code{.}.}
 \item{org}{An \code{organisation} object.
 If missing, the organisation will be read from the project.}
 }
+\value{
+A \code{checklist} object.
+}
 \description{
 Every package needs a clear license.
 Without a license, the end-users have no clue under what conditions they can
@@ -33,6 +36,11 @@ Currently, following licenses are allowed:
 }
 
 We will consider pull requests adding support for other open source licenses.
+}
+\examples{
+\dontrun{
+  check_license(tempdir())
+}
 }
 \seealso{
 Other package:

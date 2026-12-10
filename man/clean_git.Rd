@@ -15,6 +15,9 @@ versions of gert may have additional parameters.}
 
 \item{verbose}{display some progress info while downloading}
 }
+\value{
+Invisible \code{NULL}, called for its side effects.
+}
 \description{
 \itemize{
 \item update local branches that are behind their counterpart on origin.
@@ -24,6 +27,11 @@ the main branch.
 \item remove local branches without counterpart on origin and fully merged into
 the main branch.
 \item remove local copies of origin branches deleted at the origin.
+}
+}
+\examples{
+\dontrun{
+  clean_git(tempdir())
 }
 }
 \seealso{

@@ -4,6 +4,12 @@
 #' @inheritParams read_checklist
 #' @inheritParams check_package
 #' @export
+#' @return An invisible `checklist` object.
+#' For packages, it returns the result of `check_package()`.
+#' @examples
+#' \dontrun{
+#'   check_project(tempdir())
+#' }
 #' @importFrom assertthat assert_that
 #' @importFrom citeme org_list
 #' @family project

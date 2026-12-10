@@ -5,6 +5,11 @@
 #' The function interactively asks questions to set-up the required checks.
 #' @param path the project root folder
 #' @export
+#' @return Invisible `NULL`, called for its side effects.
+#' @examples
+#' \dontrun{
+#'   setup_project(tempdir())
+#' }
 #' @importFrom assertthat assert_that is.string
 #' @importFrom citeme ask_language ask_yes_no create_readme org_list
 #' @importFrom citeme org_list_from_url path_

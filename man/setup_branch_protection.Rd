@@ -19,7 +19,16 @@ When the ruleset already exists, it is updated instead of created.}
 successfully activated.
 }
 \description{
-Protect the default branch on GitHub
+Creates or updates a ruleset protecting the default branch of a GitHub
+repository.
+The GitHub token is retrieved with \code{citeme::get_token()}.
+The function skips the setup with a message when the repository is not on
+GitHub or when no token is available.
+}
+\examples{
+\dontrun{
+  setup_branch_protection("https://github.com/owner/repo")
+}
 }
 \seealso{
 Other setup:

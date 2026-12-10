@@ -20,6 +20,11 @@
 #' @inheritParams read_checklist
 #' @inheritParams rcmdcheck::rcmdcheck
 #' @export
+#' @return A `checklist` object.
+#' @examples
+#' \dontrun{
+#'   check_lintr(tempdir())
+#' }
 #' @importFrom assertthat assert_that is.flag noNA
 #' @importFrom cyclocomp cyclocomp
 #' @importFrom gert git_submodule_list

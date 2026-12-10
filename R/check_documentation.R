@@ -46,6 +46,11 @@
 #' @inheritParams read_checklist
 #' @inheritParams rcmdcheck::rcmdcheck
 #' @export
+#' @return A `checklist` object.
+#' @examples
+#' \dontrun{
+#'   check_documentation(tempdir())
+#' }
 #' @importFrom citeme is_tracked_not_modified path_
 #' @importFrom devtools build_readme document
 #' @importFrom gert git_status

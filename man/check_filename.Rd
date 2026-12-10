@@ -10,6 +10,9 @@ check_filename(x = ".")
 \item{x}{Either a \code{checklist} object or a path to the source code.
 Defaults to \code{.}.}
 }
+\value{
+A \code{checklist} object.
+}
 \description{
 A consistent naming schema avoids problems when working together,
 especially when working with different OS.
@@ -63,6 +66,11 @@ We ignore files with \code{.otf} or \code{.ttf} extensions.
 These are fonts files which often require their own file name scheme.
 }
 
+\examples{
+\dontrun{
+  check_filename(tempdir())
+}
+}
 \seealso{
 Other both:
 \code{\link[=add_agents]{add_agents()}},

@@ -4,11 +4,21 @@
 #' Use this function when you want to start a new package.
 #' Please DO READ `vignette("getting_started")` before running this function.
 #'
+#' When the remote is on GitHub and a GitHub token is available, the function
+#' creates the GitHub repository and protects its default branch with
+#' `setup_branch_protection()`.
+#' Without a token, these GitHub steps are skipped.
+#'
 #' @template checklist_structure
 #'
 #' @param package Name of the new package.
 #' @param path Where to create the package directory.
 #' @export
+#' @return Invisible `NULL`, called for its side effects.
+#' @examples
+#' \dontrun{
+#'   create_package("mypackage", tempdir())
+#' }
 #' @importFrom assertthat assert_that is.flag is.string noNA
 #' @importFrom citeme ask_keywords ask_language create_readme individual2badge
 #' @importFrom citeme individual2df org_list org_list_from_url  path_

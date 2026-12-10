@@ -31,6 +31,11 @@
 #' @importFrom pkgdown build_site
 #' @importFrom withr defer
 #' @export
+#' @return An invisible `checklist` object.
+#' @examples
+#' \dontrun{
+#'   check_package(tempdir())
+#' }
 #' @family package
 check_package <- function(
   x = ".",

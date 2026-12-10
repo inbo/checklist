@@ -33,6 +33,11 @@
 #'
 #' @inheritParams read_checklist
 #' @export
+#' @return A `checklist` object.
+#' @examples
+#' \dontrun{
+#'   check_filename(tempdir())
+#' }
 #' @family both
 check_filename <- function(x = ".") {
   x <- read_checklist(x = x)

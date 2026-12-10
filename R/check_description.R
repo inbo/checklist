@@ -31,6 +31,11 @@
 #' @importFrom stats na.omit
 #' @importFrom utils head tail
 #' @export
+#' @return A `checklist` object.
+#' @examples
+#' \dontrun{
+#'   check_description(tempdir())
+#' }
 #' @family package
 check_description <- function(x = ".") {
   x <- read_checklist(x = x)
@@ -152,6 +157,12 @@ check_description <- function(x = ".") {
 #' version.
 #' @inheritParams read_checklist
 #' @export
+#' @return The tidied `DESCRIPTION` as a `desc` object.
+#' The function also overwrites the `DESCRIPTION` file.
+#' @examples
+#' \dontrun{
+#'   tidy_desc(tempdir())
+#' }
 #' @importFrom desc description
 #' @importFrom withr defer
 #' @family package
@@ -228,6 +239,11 @@ unchanged_repo <- function(repo, old_status) {
 #' @importFrom assertthat assert_that
 #' @importFrom desc description
 #' @export
+#' @return A `checklist` object.
+#' @examples
+#' \dontrun{
+#'   check_license(tempdir())
+#' }
 #' @family package
 check_license <- function(x = ".", org) {
   x <- read_checklist(x = x)

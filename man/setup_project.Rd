@@ -9,10 +9,18 @@ setup_project(path = ".")
 \arguments{
 \item{path}{the project root folder}
 }
+\value{
+Invisible \code{NULL}, called for its side effects.
+}
 \description{
 Use this function to set-up or change the \code{checklist} infrastructure for an
 existing project.
 The function interactively asks questions to set-up the required checks.
+}
+\examples{
+\dontrun{
+  setup_project(tempdir())
+}
 }
 \seealso{
 Other setup:

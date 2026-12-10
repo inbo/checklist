@@ -26,6 +26,14 @@ Click on the _expand_ icons to read more about these questions.
 
 ### Prepare online setup
 
+When your package will be hosted on GitHub, `create_package()` can create the GitHub repository and protect its default branch for you.
+This requires a GitHub Personal Access Token (PAT) with permission to create repositories in your organisation and to manage their settings.
+`checklist` retrieves the token with `gitcreds::gitcreds_get()`.
+When no token is found, `checklist` asks whether you want to provide one now.
+You can also store the token beforehand with `gitcreds::gitcreds_set()`.
+See https://usethis.r-lib.org/articles/git-credentials.html for more details on creating and storing a token.
+
+Without a token, or with another git provider, create the repository manually.
 Go to [https://github.com](https://github.com) or another git provider and login.
 Create a new public repository in your organisation.
 Use the package name as repository name.
@@ -175,17 +183,10 @@ Add _New repository secret_ with _name_ `CODECOV_TOKEN` and the token you copied
 
 Wait for all tests to finish (either green thick or red cross).
 
-Go in your package GitHub repository to _Settings_ > _Branches_.
-_Add rule_ for _Branch name pattern_ `main` and select the following items and _Save changes_.
-
-- `Require status checks to pass before merging`
-- `Require branches to be up to date before merging`
-- _Status checks found in the last week for this repository_
-    - `check package`
-    - `macOS-latest (release)`
-    - `ubuntu (oldrel)`
-    - `ubuntu (devel)`
-    - `windows (release)`
+When a GitHub token was available, `create_package()` already protected the default branch with `setup_branch_protection()`.
+The ruleset prevents deleting and force pushing the default branch, requires a pull request with at least one approval, and requires the `checklist` checks to pass before merging.
+Otherwise, run `checklist::setup_branch_protection(git = "https://github.com/your_organisation/your_package", package = TRUE)` once you have a token.
+You can inspect the ruleset in your package GitHub repository under _Settings_ > _Rules_ > _Rulesets_.
 
 Go in your package GitHub repository to _Settings_ > _Pages_.
 Select _Deploy for branch_ as source, `gh-pages` as branch and save the changes.
@@ -241,17 +242,11 @@ This will start the checks on GitHub.
 An orange circle, green thick mark or red cross will appear next to the latest commit or PR.
 Wait for all tests to finish (either green thick or red cross).
 
-Go in your package GitHub repository to _Settings_ > _Branches_.
-_Add rule_ for _Branch name pattern_ `main` and select the following items and _Save changes_.
-
-- `Require status checks to pass before merging`
-- `Require branches to be up to date before merging`
-- _Status checks found in the last week for this repository_
-    - `check package`
-    - `macOS (release)`
-    - `ubuntu (oldrel)`
-    - `ubuntu (devel)`
-    - `windows (release)`
+Protect the default branch with `checklist::setup_branch_protection(git = "https://github.com/your_organisation/your_package", package = TRUE)`.
+This requires a GitHub Personal Access Token, see [Prepare online setup](#create-package).
+The function creates a ruleset or updates the existing one.
+The ruleset prevents deleting and force pushing the default branch, requires a pull request with at least one approval, and requires the `checklist` checks to pass before merging.
+You can inspect the ruleset in your package GitHub repository under _Settings_ > _Rules_ > _Rulesets_.
 
 Go in your package GitHub repository to _Settings_ > _Pages_.
 Select _Deploy for branch_ as source, `gh-pages` as branch and save the changes.

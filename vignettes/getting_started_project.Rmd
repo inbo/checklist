@@ -27,7 +27,8 @@ Use `setup_project()` when you want to change the settings later.
 - Do you want version control with git?
   When you answer yes, you get the `check_project` GitHub Action.
   This runs `check_project()` automatically when you (or a contributor) pushed code to GitHub.
-  To add your project to GitHub, follow the instructions below ([To do once after activating version control](#setup-github)) after creating the project.
+  When the remote is on GitHub and a GitHub Personal Access Token is available, `create_project()` creates the GitHub repository and protects its default branch with `setup_branch_protection()`.
+  Otherwise, follow the instructions below ([To do once after activating version control](#setup-github)) after creating the project.
     - Do you want a file describing the code of conduct for contributing to your project?
       This is a template which you may alter to suit your needs.
     - Do you want a file describing guidelines for contributing to your project?
@@ -67,22 +68,19 @@ In case of a previous set-up, it will take that into account.
 
 - Make sure you have at least one commit.
 - Checkout the main branch.
-- Login to https://github.com
-- Create a new repository without adding a `README`, `.gitignore` and license.
+- Skip the next two steps when `create_project()` already created the GitHub repository.
+  Otherwise, login to https://github.com and create a new repository without adding a `README`, `.gitignore` and license.
   `checklist` will add those files for you.
 - Copy the code listed in your newly created repository on GitHub under "...or push an existing repository from the command line" and run it locally in the git terminal in RStudio.
+- Protect the default branch with `checklist::setup_branch_protection(git = "https://github.com/your_organisation/your_project", package = FALSE)`.
+  This requires a GitHub Personal Access Token, stored with `gitcreds::gitcreds_set()`.
+  The function creates or updates a ruleset that prevents deleting and force pushing the default branch, requires a pull request with at least one approval, and requires the `check-project` check to pass before merging.
+  You can inspect the ruleset on GitHub under "Settings" > "Rules" > "Rulesets".
 - Go on https://github.com to the "Settings" panel of the repository.
     - General
         - activate "Always suggest updating pull request branches"
         - activate "Automatically delete head branches"
-    - Branches
-        - Add branch protection rule
-            - branch name pattern: `main`
-            - activate "Require a pull request before merging"
-                - in case a team works on the project consider to activate "Require approvals"
-            - activate "Require status checks to pass before merging"
-                - search and select "check project with checklist"
-                - activate Require "branches to be up to date before merging"
+          `create_project()` sets this option when it creates the repository.
 - Optionally, set up the integration with Zenodo and ORCID to get a DOI for every release of the project.
   See `vignette("zenodo", package = "checklist")` for more details.
 

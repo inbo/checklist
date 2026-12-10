@@ -12,6 +12,9 @@ Defaults to \code{.}.}
 
 \item{quiet}{Whether to print check output during checking.}
 }
+\value{
+A \code{checklist} object.
+}
 \description{
 The function make sure that the documentation is up to date.
 Rules:
@@ -59,6 +62,11 @@ setup".
 }\if{html}{\out{</div>}}
 }
 
+\examples{
+\dontrun{
+  check_documentation(tempdir())
+}
+}
 \seealso{
 Other package:
 \code{\link[=check_cran]{check_cran()}},

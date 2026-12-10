@@ -10,6 +10,9 @@ write_checklist(x = ".")
 \item{x}{Either a \code{checklist} object or a path to the source code.
 Defaults to \code{.}.}
 }
+\value{
+Invisible \code{NULL}, called for its side effects.
+}
 \description{
 checklist stores it configuration as a \code{checklist.yml} file.
 \code{create_package()}, \code{setup_package()} and \code{setup_source()} generate a default
@@ -52,6 +55,11 @@ That will result in an error when checking the package on an other machine
 (e.g. GitHub actions).
 }
 
+\examples{
+\dontrun{
+  write_checklist(tempdir())
+}
+}
 \seealso{
 Other both:
 \code{\link[=add_agents]{add_agents()}},

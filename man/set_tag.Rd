@@ -10,6 +10,9 @@ set_tag(x = ".")
 \item{x}{Either a \code{checklist} object or a path to the source code.
 Defaults to \code{.}.}
 }
+\value{
+Invisible \code{NULL}, called for its side effects.
+}
 \description{
 This function is a part of the GitHub Action.
 Therefore it only works when run in a GitHub Action on the main or master
@@ -18,6 +21,11 @@ Otherwise it will only return a message.
 It sets a new tag at the current commit using the related entry from
 \code{NEWS.md} as message.
 This tag will turn into a release.
+}
+\examples{
+\dontrun{
+  set_tag(tempdir())
+}
 }
 \seealso{
 Other git:
