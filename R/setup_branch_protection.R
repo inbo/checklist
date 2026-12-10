@@ -116,7 +116,8 @@ setup_branch_protection <- function(git, package = TRUE) {
       sep = "\n"
     ) |>
       sprintf(listed$status_code, rawToChar(listed$content)) |>
-      stop()
+      warning(immediate. = TRUE, call. = FALSE)
+    return(invisible(NULL))
   }
   rawToChar(listed$content) |>
     ruleset_id(name = ruleset_name) -> id
@@ -147,5 +148,6 @@ setup_branch_protection <- function(git, package = TRUE) {
     sep = "\n"
   ) |>
     sprintf(response$status_code, rawToChar(response$content)) |>
-    stop()
+    warning(immediate. = TRUE, call. = FALSE)
+  return(invisible(NULL))
 }

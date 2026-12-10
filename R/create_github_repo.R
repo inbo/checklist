@@ -54,5 +54,6 @@ create_github_repo <- function(git) {
     sep = "\n"
   ) |>
     sprintf(response$status_code, rawToChar(response$content)) |>
-    stop()
+    warning(immediate. = TRUE, call. = FALSE)
+  return(invisible(NULL))
 }
