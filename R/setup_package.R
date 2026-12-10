@@ -25,7 +25,10 @@ setup_package <- function(path = ".") {
     msg = paste("No DESCRIPTION file found at", path)
   )
   stopifnot("packages must be in a git repository" = is_repository(path))
-  setup_branch_protection(git = git_remote_list()$url, package = TRUE)
+  setup_branch_protection(
+    git = git_remote_list(repo = path)$url,
+    package = TRUE
+  )
 
   descript <- desc(path)
   package <- descript$get("Package")
