@@ -49,6 +49,34 @@ setup_branch_protection <- function(git, package = TRUE) {
   # The name must match the one used when looking up an existing ruleset.
   "Default Branch Protection Ruleset" -> ruleset_name
 
+  # A personal account usually has a single maintainer who cannot approve
+  # their own pull requests.
+  # Requiring a review would then block every merge, so we only require
+  # reviews for organisation accounts.
+  ssh_http(git) |>
+    basename() -> owner
+  !identical(github_owner_type(owner, token), "User") -> require_review
+  tolower(as.character(require_review)) -> review_flag
+
+  # Build the required status checks as a vector and join them afterwards.
+  # This avoids a trailing comma after the last element, which makes the JSON
+  # invalid and results in a 400 "Problems parsing JSON" error.
+  if (package) {
+    c(
+      "check-package",
+      "codecov/patch",
+      "codecov/project",
+      "R release on Windows",
+      "R release on macOS",
+      "R devel on Ubuntu",
+      "R oldrel on Ubuntu"
+    ) -> checks
+  } else {
+    "check-project" -> checks
+  }
+  sprintf("          { \"context\": \"%s\" }", checks) |>
+    paste(collapse = ",\n") -> status_checks
+
   c(
     "{",
     sprintf("  \"name\": \"%s\",", ruleset_name),
@@ -67,9 +95,12 @@ setup_branch_protection <- function(git, package = TRUE) {
     "      \"type\": \"pull_request\",",
     "      \"parameters\": {",
     "        \"dismiss_stale_reviews_on_push\": false,",
-    "        \"require_code_owner_review\": true,",
-    "        \"require_last_push_approval\": true,",
-    "        \"required_approving_review_count\": 1,",
+    sprintf("        \"require_code_owner_review\": %s,", review_flag),
+    sprintf("        \"require_last_push_approval\": %s,", review_flag),
+    sprintf(
+      "        \"required_approving_review_count\": %i,",
+      as.integer(require_review)
+    ),
     "        \"required_review_thread_resolution\": false",
     "      }",
     "    },",
@@ -79,14 +110,7 @@ setup_branch_protection <- function(git, package = TRUE) {
     "        \"strict_required_status_checks_policy\": true,",
     "        \"do_not_enforce_on_create\": true,",
     "        \"required_status_checks\": [",
-    "          { \"context\": \"check-project\" },"[!package],
-    "          { \"context\": \"check-package\" },"[package],
-    "          { \"context\": \"codecov/patch\" },"[package],
-    "          { \"context\": \"codecov/project\" },"[package],
-    "          { \"context\": \"R release on Windows\" },"[package],
-    "          { \"context\": \"R release on macOS\" },"[package],
-    "          { \"context\": \"R devel on Ubuntu\" },"[package],
-    "          { \"context\": \"R oldrel on Ubuntu\" }"[package],
+    status_checks,
     "        ]",
     "      }",
     "    }",
@@ -97,8 +121,7 @@ setup_branch_protection <- function(git, package = TRUE) {
 
   sprintf(
     "https://api.github.com/repos/%s/%s/rulesets",
-    ssh_http(git) |>
-      basename(),
+    owner,
     basename(git) |>
       gsub(pattern = "\\.git$", replacement = "")
   ) -> api_url

@@ -37,11 +37,18 @@ create_github_repo <- function(git) {
       basename(git) |>
         gsub(pattern = "\\.git$", replacement = "")
     ) -> json_body
-  github_handle(token, method = "POST", body = json_body) -> h
   ssh_http(git) |>
-    basename() |>
-    sprintf(fmt = "https://api.github.com/orgs/%s/repos") |>
-    curl::curl_fetch_memory(handle = h) -> response
+    basename() -> owner
+  # Organisations and personal accounts use different endpoints.
+  # `POST /user/repos` always creates the repository under the account that
+  # owns the token, so we can only use it when that account is the owner.
+  if (identical(github_owner_type(owner, token), "User")) {
+    "https://api.github.com/user/repos" -> api_url
+  } else {
+    sprintf("https://api.github.com/orgs/%s/repos", owner) -> api_url
+  }
+  github_handle(token, method = "POST", body = json_body) -> h
+  curl::curl_fetch_memory(api_url, handle = h) -> response
   if (response$status_code %in% c(200, 201)) {
     message("Success! Repository created.")
     return(invisible(NULL))
