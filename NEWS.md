@@ -1,4 +1,4 @@
-# checklist 0.6.2
+# checklist 0.7.0
 
 * Fix text scaling in `create_hexsticker()`.
 * `create_hexsticker()` handles svg icon containing single quotes.
