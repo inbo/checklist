@@ -10,6 +10,10 @@ setup_pkgdown <- function(x = ".", org, lang) {
     c("authors:"[nchar(authors) > 0], authors, githubpages_url(x$get_path)) |>
     writeLines(path_(x$get_path, "_pkgdown.yml"))
   git_add("_pkgdown.yml", repo = x$get_path)
+  message(
+    "`_pkgdown.yml` was set to the `checklist` default. ",
+    "Evaluate the file and adapt it to your needs."
+  )
 
   gsub(pattern = "https://", replacement = "", org$get_git) |>
     tolower() -> config_name
