@@ -1,7 +1,9 @@
 ^_pkgdown.yml$
 ^.*\.Rproj$
+^\.git$
 ^\.github$
 ^\.httr-oauth$
+^\.posit$
 ^\.Rproj\.user$
 ^\.zenodo\.json$
 ^checklist.yml$

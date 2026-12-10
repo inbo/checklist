@@ -29,6 +29,7 @@ spelling:
   ignore:
   - .git
   - .github
+  - .posit
   - LICENSE.md
   - docs
   - inst/bookdown

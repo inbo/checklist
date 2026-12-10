@@ -76,7 +76,7 @@ create_package <- function(package, path = ".") {
 
   # add checklist.yml
   x <- checklist$new(x = path, package = TRUE, language = language)
-  x$set_ignore(c(".github", "LICENSE.md", "docs"))
+  x$set_ignore(c(".git", ".github", ".posit", "LICENSE.md", "docs"))
   write_checklist(x)
   git_add("checklist.yml", repo = repo)
 
