@@ -82,9 +82,13 @@ test_that("setup_package() works", {
 
   gert::git_commit_all("setup package", repo = repo)
 
-  expect_message(
-    setup_package(path_(path, package)),
-    "package prepared for checklist::check_package()"
+  # A second run must not overwrite the existing README.md.
+  expect_warning(
+    expect_message(
+      setup_package(path_(path, package)),
+      "package prepared for checklist::check_package()"
+    ),
+    "README.md already exists"
   )
 
   path_(path, package, "README.md") |>

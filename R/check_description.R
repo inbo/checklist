@@ -134,6 +134,9 @@ check_description <- function(x = ".") {
   this_desc$set_authors(updated_authors)
   path_(x$get_path, "DESCRIPTION") |>
     this_desc$write()
+  # `set_authors()` can leave DESCRIPTION in a non-normalised state.
+  # Tidy it again so the next check doesn't flag it as untidy.
+  this_desc <- tidy_desc(x)
   version <- as.character(this_desc$get_version())
   c(
     desc_error,

@@ -85,15 +85,26 @@ test_that("create_package() works", {
 
   old_checklist <- read_checklist(path_(path, package))
 
+  # The dummy code deliberately triggers `R CMD check` issues.
+  # An undefined global variable gives a NOTE ("no visible binding").
+  # A non-ASCII character in the R code gives a WARNING.
+  # This guarantees at least one note and one warning to motivate later on.
   writeLines(
-    c(
+    enc2utf8(c(
       "#' Some Dummy Function",
       "#' @export",
       "dummy <- function() {",
       "  TRUE",
+      "}",
+      "",
+      "#' Dummy Function With Issues",
+      "#' @export",
+      "dummy_issues <- function() {",
+      "  c(undefined_variable, \"\u00e9\")",
       "}"
-    ),
-    path_(path, package, "R", "dummy.R")
+    )),
+    path_(path, package, "R", "dummy.R"),
+    useBytes = TRUE
   )
   expect_error({
     suppressWarnings({
@@ -155,20 +166,15 @@ test_that("create_package() works", {
     },
     "checklist"
   )
-  cat(
-    "after build",
-    "warnings:",
-    unlist(x$.__enclos_env__$private$warnings),
-    "allowed warnings:",
-    unlist(x$.__enclos_env__$private$allowed_warnings),
-    "notes:",
-    unlist(x$.__enclos_env__$private$notes),
-    "allowed notes:",
-    unlist(x$.__enclos_env__$private$allowed_notes),
-    "errors:",
-    unlist(x$.__enclos_env__$private$errors),
-    sep = "\n"
+  # `check_description()` must leave a tidy DESCRIPTION behind.
+  # Otherwise the second check reports it as untidy.
+  expect_false(
+    "DESCRIPTION not tidy. Use `checklist::tidy_desc()`" %in%
+      unlist(x$.__enclos_env__$private$errors)
   )
+  # The dummy code guarantees issues to motivate.
+  expect_gt(length(x$.__enclos_env__$private$notes), 0)
+  expect_gt(length(x$.__enclos_env__$private$warnings), 0)
 
   stub(x$add_motivation, "yesno", TRUE, depth = 2)
   stub(x$add_motivation, "readline", "junk", depth = 2)
@@ -185,24 +191,6 @@ test_that("create_package() works", {
     length(x$.__enclos_env__$private$warnings)
   )
 
-  cat(
-    "",
-    "-------------------------",
-    "",
-    "after add_motivation",
-    "warnings:",
-    unlist(x$.__enclos_env__$private$warnings),
-    "allowed warnings:",
-    unlist(x$.__enclos_env__$private$allowed_warnings),
-    "notes:",
-    unlist(x$.__enclos_env__$private$notes),
-    "allowed notes:",
-    unlist(x$.__enclos_env__$private$allowed_notes),
-    "errors:",
-    unlist(x$.__enclos_env__$private$errors),
-    sep = "\n"
-  )
-
   stub(x$confirm_motivation, "yesno", TRUE, depth = 2)
   expect_s3_class(x$confirm_motivation(which = "notes"), "checklist")
   expect_length(
@@ -215,43 +203,7 @@ test_that("create_package() works", {
     x$.__enclos_env__$private$allowed_warnings,
     length(x$.__enclos_env__$private$warnings)
   )
-  cat(
-    "",
-    "-------------------------",
-    "",
-    "after confirm_motivation",
-    "warnings:",
-    "warnings:",
-    unlist(x$.__enclos_env__$private$warnings),
-    "allowed warnings:",
-    unlist(x$.__enclos_env__$private$allowed_warnings),
-    "notes:",
-    unlist(x$.__enclos_env__$private$notes),
-    "allowed notes:",
-    unlist(x$.__enclos_env__$private$allowed_notes),
-    "errors:",
-    unlist(x$.__enclos_env__$private$errors),
-    sep = "\n"
-  )
 
-  cat(
-    "old_checklist:",
-    class(old_checklist$.__enclos_env__$private$allowed_notes),
-    length(old_checklist$.__enclos_env__$private$allowed_notes),
-    "names:",
-    names(unlist(old_checklist$.__enclos_env__$private$allowed_notes)),
-    "values:",
-    unlist(old_checklist$.__enclos_env__$private$allowed_notes),
-    "---",
-    "new_checklist:",
-    class(x$.__enclos_env__$private$allowed_notes),
-    length(x$.__enclos_env__$private$allowed_notes),
-    "names:",
-    names(unlist(x$.__enclos_env__$private$allowed_notes)),
-    "values:",
-    unlist(x$.__enclos_env__$private$allowed_notes),
-    sep = "\n"
-  )
   # skip further tests on R-universe
   skip_if(Sys.getenv("MY_UNIVERSE") != "")
   expect_false(identical(
