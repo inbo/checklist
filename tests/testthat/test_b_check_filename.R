@@ -111,3 +111,30 @@ test_that("list_project_files works outside of a git repository", {
   expect_true("source" %in% res$dirs)
   expect_true("source/a" %in% res$dirs)
 })
+
+test_that("list_project_files ignores deleted files and symlinks", {
+  tmp <- tempfile("deleted_")
+  dir.create(path_(tmp, "source"), recursive = TRUE)
+  defer(unlink(tmp, recursive = TRUE))
+  writeLines("test", path_(tmp, "README.md"))
+  writeLines("test", path_(tmp, "source", "removed.R"))
+
+  # A repository without files in the index falls back to `list.files()`.
+  gert::git_init(path = tmp)
+  res <- list_project_files(tmp)
+  expect_true(all(c("README.md", "source/removed.R") %in% res$files))
+
+  # A file in the index but deleted from the working tree is ignored.
+  gert::git_add(".", repo = tmp)
+  file.remove(path_(tmp, "source", "removed.R"))
+  res <- list_project_files(tmp)
+  expect_identical(res$files, "README.md")
+  expect_identical(res$dirs, ".")
+
+  # Symbolic links are ignored.
+  skip_on_os("windows")
+  file.symlink(path_(tmp, "README.md"), path_(tmp, "link.md"))
+  gert::git_add("link.md", repo = tmp)
+  res <- list_project_files(tmp)
+  expect_identical(res$files, "README.md")
+})
