@@ -20,6 +20,11 @@
 #' @inheritParams read_checklist
 #' @inheritParams rcmdcheck::rcmdcheck
 #' @export
+#' @return A `checklist` object.
+#' @examples
+#' \dontrun{
+#'   check_lintr(tempdir())
+#' }
 #' @importFrom assertthat assert_that is.flag noNA
 #' @importFrom cyclocomp cyclocomp
 #' @importFrom gert git_submodule_list
@@ -91,32 +96,4 @@ list_missing_packages <- function(x = ".") {
   installed.packages() |>
     rownames() -> installed_packages
   required_packages[!required_packages %in% installed_packages]
-}
-
-#' @importFrom citeme org_list
-select_lintr_file <- function(x) {
-  if (!is_repository(x)) {
-    return(local_or_default_lintr(x))
-  }
-  org <- org_list$new()$read(x)
-  if (!grepl("^https://", org$get_git, perl = TRUE)) {
-    return(local_or_default_lintr(x))
-  }
-  if (org$get_git == "https://github.com/inbo") {
-    return(system.file("lintr", package = "checklist"))
-  }
-  R_user_dir("citeme", "config") |>
-    path_(
-      tolower(org$get_git) |>
-        gsub(pattern = "https://", replacement = ""),
-      ".lintr"
-    ) -> linter_file
-  ifelse(file_test("-f", linter_file), linter_file, local_or_default_lintr(x))
-}
-
-local_or_default_lintr <- function(x) {
-  if (file_test("-f", path_(x, ".lintr"))) {
-    return(path_(x, ".lintr"))
-  }
-  system.file("lintr", package = "checklist")
 }

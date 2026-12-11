@@ -8,7 +8,7 @@
 #' @family setup
 #' @export
 #' @importFrom assertthat assert_that
-#' @importFrom citeme license_local_remote org_list select_license
+#' @importFrom citeme license_local_remote org_list path_ select_license
 #' @importFrom desc description
 set_license <- function(x = ".", license, org) {
   x <- read_checklist(x = x)
@@ -61,7 +61,7 @@ set_license <- function(x = ".", license, org) {
   return(invisible(NULL))
 }
 
-#' @importFrom citeme ssh_http
+#' @importFrom citeme path_ ssh_http
 get_official_license_location <- function(license, org) {
   switch(
     license,

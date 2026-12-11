@@ -10,7 +10,13 @@
 #'
 #' @inheritParams read_checklist
 #' @export
+#' @return Invisible `NULL`, called for its side effects.
+#' @examples
+#' \dontrun{
+#'   set_tag(tempdir())
+#' }
 #' @importFrom assertthat assert_that
+#' @importFrom citeme path_
 #' @importFrom gert git_config git_config_set git_info git_tag_create
 #' @importFrom gert git_tag_list
 #' @importFrom withr defer

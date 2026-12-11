@@ -9,10 +9,18 @@ setup_project(path = ".")
 \arguments{
 \item{path}{the project root folder}
 }
+\value{
+Invisible \code{NULL}, called for its side effects.
+}
 \description{
 Use this function to set-up or change the \code{checklist} infrastructure for an
 existing project.
 The function interactively asks questions to set-up the required checks.
+}
+\examples{
+\dontrun{
+  setup_project(tempdir())
+}
 }
 \seealso{
 Other setup:
@@ -20,6 +28,7 @@ Other setup:
 \code{\link[=create_project]{create_project()}},
 \code{\link[=prepare_ghpages]{prepare_ghpages()}},
 \code{\link[=set_license]{set_license()}},
+\code{\link[=setup_branch_protection]{setup_branch_protection()}},
 \code{\link[=setup_package]{setup_package()}},
 \code{\link[=setup_source]{setup_source()}}
 }

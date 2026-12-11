@@ -1,4 +1,4 @@
-#' @importFrom citeme individual2person
+#' @importFrom citeme individual2person select_rightsholder_funder
 package_maintainer <- function(org, lang) {
   message("Please select the maintainer")
   maintainer <- individual2person(
@@ -12,11 +12,11 @@ package_maintainer <- function(org, lang) {
       individual2person(role = "aut", lang = lang, org = org)
     )
   }
-  info <- ask_rightsholder_funder(org = org, type = "rightsholder")
+  info <- select_rightsholder_funder(org = org, type = "rightsholder")
   selected_org <- info$selection
   list("cph") |>
     rep(length(selected_org)) -> selected_role
-  info <- ask_rightsholder_funder(org = info$org, type = "funder")
+  info <- select_rightsholder_funder(org = info$org, type = "funder")
   matched <- selected_org == info$selection
   for (i in which(matched)) {
     selected_role[[i]] <- c(selected_role[[i]], "fnd")
@@ -24,7 +24,7 @@ package_maintainer <- function(org, lang) {
   extra <- info$selection[!info$selection %in% selected_org]
   selected_org <- c(selected_org, extra)
   selected_role <- c(selected_role, rep(list("fnd"), length(extra)))
-  info <- ask_rightsholder_funder(org = info$org, type = "publisher")
+  info <- select_rightsholder_funder(org = info$org, type = "publisher")
   matched <- selected_org == info$selection
   for (i in which(matched)) {
     selected_role[[i]] <- c(selected_role[[i]], "pbl")

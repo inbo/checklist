@@ -55,16 +55,14 @@ test_that("setup_package() works", {
     "codecov.yml",
     "LICENSE.md",
     "NEWS.md",
-    "README.Rmd",
+    "README.md",
     path_(".github", c("CODE_OF_CONDUCT.md", "CONTRIBUTING.md")),
     path_(
       ".github",
       "workflows",
       c(
-        "check_on_branch.yml",
         "check_on_different_r_os.yml",
-        "check_on_main.yml",
-        "release.yml"
+        "checklist.yml"
       )
     ),
     path_("pkgdown", "extra.css"),
@@ -84,16 +82,23 @@ test_that("setup_package() works", {
 
   gert::git_commit_all("setup package", repo = repo)
 
-  expect_message(
-    setup_package(path_(path, package)),
-    "package prepared for checklist::check_package()"
+  # A second run must not overwrite the existing README.md.
+  expect_warning(
+    expect_message(
+      setup_package(path_(path, package)),
+      "package prepared for checklist::check_package()"
+    ),
+    "README.md already exists"
   )
 
-  path_(path, package, "README.Rmd") |>
+  path_(path, package, "README.md") |>
     readLines() -> old_readme
   expect_equal(length(grep("10.5281/zenodo.8063503", old_readme)), 0)
-  expect_null(add_badges(path_(path, package), doi = "10.5281/zenodo.8063503"))
-  path_(path, package, "README.Rmd") |>
+  expect_null(citeme::add_badges(
+    path_(path, package),
+    doi = "10.5281/zenodo.8063503"
+  ))
+  path_(path, package, "README.md") |>
     readLines() -> new_readme
   expect_equal(length(grep("10.5281/zenodo.8063503", new_readme)), 1)
   expect_equal(length(old_readme) + 1, length(new_readme))

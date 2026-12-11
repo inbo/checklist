@@ -14,12 +14,17 @@ c_sort(x, ...)
 \item{...}{arguments to be passed to or from methods or (for the
     default methods and objects without a class) to \code{sort.int}.}
 }
+\value{
+The sorted version of \code{x}, sorted in the C locale.
+}
 \description{
 Setting the locale before sorting ensures a stable sorting order
 }
+\examples{
+c_sort(c("b", "A", "a", "B"))
+}
 \seealso{
 Other utils:
-\code{\link[=ask_rightsholder_funder]{ask_rightsholder_funder()}},
 \code{\link[=create_hexsticker]{create_hexsticker()}},
 \code{\link[=execshell]{execshell()}},
 \code{\link[=install_pak]{install_pak()}},

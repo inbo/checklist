@@ -24,13 +24,18 @@
 #'
 #' @inheritParams read_checklist
 #' @importFrom assertthat assert_that
-#' @importFrom citeme citation_meta
+#' @importFrom citeme citation_meta path_
 #' @importFrom desc description
 #' @importFrom gert git_branch_list git_commit_id git_diff git_info
 #' @importFrom gert git_log git_stat_files git_status
 #' @importFrom stats na.omit
 #' @importFrom utils head tail
 #' @export
+#' @return A `checklist` object.
+#' @examples
+#' \dontrun{
+#'   check_description(tempdir())
+#' }
 #' @family package
 check_description <- function(x = ".") {
   x <- read_checklist(x = x)
@@ -129,6 +134,9 @@ check_description <- function(x = ".") {
   this_desc$set_authors(updated_authors)
   path_(x$get_path, "DESCRIPTION") |>
     this_desc$write()
+  # `set_authors()` can leave DESCRIPTION in a non-normalised state.
+  # Tidy it again so the next check doesn't flag it as untidy.
+  this_desc <- tidy_desc(x)
   version <- as.character(this_desc$get_version())
   c(
     desc_error,
@@ -152,6 +160,12 @@ check_description <- function(x = ".") {
 #' version.
 #' @inheritParams read_checklist
 #' @export
+#' @return The tidied `DESCRIPTION` as a `desc` object.
+#' The function also overwrites the `DESCRIPTION` file.
+#' @examples
+#' \dontrun{
+#'   tidy_desc(tempdir())
+#' }
 #' @importFrom desc description
 #' @importFrom withr defer
 #' @family package
@@ -228,6 +242,11 @@ unchanged_repo <- function(repo, old_status) {
 #' @importFrom assertthat assert_that
 #' @importFrom desc description
 #' @export
+#' @return A `checklist` object.
+#' @examples
+#' \dontrun{
+#'   check_license(tempdir())
+#' }
 #' @family package
 check_license <- function(x = ".", org) {
   x <- read_checklist(x = x)

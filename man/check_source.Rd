@@ -14,9 +14,18 @@ Defaults to \code{.}.}
 Defaults to \code{TRUE} on non-interactive session and \code{FALSE} on an interactive
 session.}
 }
+\value{
+Defunct.
+The function always signals an error.
+}
 \description{
 Defunct function.
 Please use \code{check_project()} instead.
+}
+\examples{
+\dontrun{
+  check_source()
+}
 }
 \seealso{
 Other project:

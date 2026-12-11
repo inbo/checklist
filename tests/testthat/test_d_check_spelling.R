@@ -10,7 +10,17 @@ test_that("check_spelling() on a package", {
   dir.create(path, recursive = TRUE, showWarnings = FALSE)
   defer(unlink(path, recursive = TRUE))
 
+  # Keep a dictionary word as package name.
+  # The spelling expectations below count on it not being flagged.
   package <- "spelling"
+  # The documentation check loads the package.
+  # Unload it before its folder is removed, otherwise later calls to
+  # `session_info()` warn about a missing DESCRIPTION.
+  defer({
+    if (package %in% loadedNamespaces()) {
+      devtools::unload(package = package)
+    }
+  })
   stub(create_package, "R_user_dir", mock_r_user_dir(config_dir), depth = 2)
   stub(create_package, "preferred_protocol", "git@gitlab.com:thierryo/%s.git")
   stub(
@@ -84,16 +94,16 @@ test_that("check_spelling() on a package", {
   git_add(path_("man", "dummy.Rd"), repo = path_(path, package))
   writeLines(
     c(
-      readLines(path_(path, package, "README.Rmd")),
+      readLines(path_(path, package, "README.md")),
       "<!-- spell-check: ignore:start -->",
       "<!-- spell-check: ignore:end -->",
       "<script>",
       "</script>",
       "\\"
     ),
-    path_(path, package, "README.Rmd")
+    path_(path, package, "README.md")
   )
-  git_add(path_("README.Rmd"), repo = path_(path, package))
+  git_add(path_("README.md"), repo = path_(path, package))
   writeLines(
     c("junk <- function(x) {", "  return(x)", "}"),
     path_(path, package, "R", "junk.R")

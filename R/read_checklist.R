@@ -14,6 +14,7 @@
 #' @return A `checklist` object.
 #' @export
 #' @importFrom assertthat assert_that has_name is.string
+#' @importFrom citeme path_
 #' @importFrom yaml read_yaml
 #' @family both
 read_checklist <- function(x = ".") {

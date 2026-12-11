@@ -10,6 +10,10 @@ setup_source(path = ".")
 \item{path}{The path to the project.
 Defaults to \code{"."}.}
 }
+\value{
+Defunct.
+The function always signals an error.
+}
 \description{
 This adds the required GitHub workflows to run \code{check_source()} automatically
 whenever you push commits to GitHub.
@@ -19,12 +23,18 @@ a
 \href{https://inbo.github.io/checklist/CODE_OF_CONDUCT.html}{\code{CODE_OF_CONDUCT.md}}
 and the checklist configuration file (\code{checklist.yml}).
 }
+\examples{
+\dontrun{
+  setup_source()
+}
+}
 \seealso{
 Other setup:
 \code{\link[=create_package]{create_package()}},
 \code{\link[=create_project]{create_project()}},
 \code{\link[=prepare_ghpages]{prepare_ghpages()}},
 \code{\link[=set_license]{set_license()}},
+\code{\link[=setup_branch_protection]{setup_branch_protection()}},
 \code{\link[=setup_package]{setup_package()}},
 \code{\link[=setup_project]{setup_project()}}
 }

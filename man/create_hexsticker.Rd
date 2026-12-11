@@ -45,7 +45,6 @@ create_hexsticker("checklist", filename = output)
 }
 \seealso{
 Other utils:
-\code{\link[=ask_rightsholder_funder]{ask_rightsholder_funder()}},
 \code{\link[=c_sort]{c_sort()}},
 \code{\link[=execshell]{execshell()}},
 \code{\link[=install_pak]{install_pak()}},

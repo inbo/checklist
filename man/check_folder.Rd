@@ -10,6 +10,9 @@ check_folder(x = ".")
 \item{x}{Either a \code{checklist} object or a path to the source code.
 Defaults to \code{.}.}
 }
+\value{
+A \code{checklist} object.
+}
 \description{
 For the time being, this function only checks projects.
 Keep in mind that R packages have requirements for the folder structure.
@@ -46,6 +49,11 @@ Use the \href{https://www.geopackage.org/}{\code{geopackage}} format for spatial
 Optionally add description of the data as markdown files.
 }
 
+\examples{
+\dontrun{
+  check_folder(tempdir())
+}
+}
 \seealso{
 Other project:
 \code{\link[=check_project]{check_project()}},

@@ -46,7 +46,12 @@
 #' @inheritParams read_checklist
 #' @inheritParams rcmdcheck::rcmdcheck
 #' @export
-#' @importFrom citeme is_tracked_not_modified
+#' @return A `checklist` object.
+#' @examples
+#' \dontrun{
+#'   check_documentation(tempdir())
+#' }
+#' @importFrom citeme is_tracked_not_modified path_
 #' @importFrom devtools build_readme document
 #' @importFrom gert git_status
 #' @importFrom utils data
@@ -74,6 +79,10 @@ check_documentation <- function(x = ".", quiet = FALSE) {
   repo <- x$get_path
   status_before <- git_status(repo = repo)
   document(x$get_path, quiet = quiet)
+  # roxygen2 >= 8 appends `Config/roxygen2/version` to the end of DESCRIPTION.
+  # Tidy DESCRIPTION again so the field order matches `tidy_desc()`.
+  # Otherwise the next `check_description()` flags DESCRIPTION as untidy.
+  tidy_desc(x)
   detect_changes <- unchanged_repo(repo, status_before)
   si <- session_info(pkgs = "roxygen2")
   doc_error <- c(

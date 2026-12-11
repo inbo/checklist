@@ -11,14 +11,30 @@ create_project(path, project)
 
 \item{project}{The name of the project.}
 }
+\value{
+Invisible \code{NULL}, called for its side effects.
+}
 \description{
 This function creates a new RStudio project with \code{checklist} functionality.
+It adds a \code{README.md} to the project.
+}
+\details{
+When the remote is on GitHub and a GitHub token is available, the function
+creates the GitHub repository and protects its default branch with
+\code{setup_branch_protection()}.
+Without a token, these GitHub steps are skipped.
+}
+\examples{
+\dontrun{
+  create_project(tempdir(), "myproject")
+}
 }
 \seealso{
 Other setup:
 \code{\link[=create_package]{create_package()}},
 \code{\link[=prepare_ghpages]{prepare_ghpages()}},
 \code{\link[=set_license]{set_license()}},
+\code{\link[=setup_branch_protection]{setup_branch_protection()}},
 \code{\link[=setup_package]{setup_package()}},
 \code{\link[=setup_project]{setup_project()}},
 \code{\link[=setup_source]{setup_source()}}

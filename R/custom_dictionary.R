@@ -1,6 +1,13 @@
 #' Add words to custom dictionaries
 #' @param issues The output of `check_spelling()`.
 #' @export
+#' @return Invisible `NULL`, called for its side effects.
+#' @examples
+#' \dontrun{
+#'   issues <- check_spelling(tempdir())
+#'   custom_dictionary(issues)
+#' }
+#' @importFrom citeme path_
 #' @family both
 custom_dictionary <- function(issues) {
   assert_that(inherits(issues, "checklist"))

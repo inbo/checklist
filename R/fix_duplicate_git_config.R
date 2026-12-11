@@ -1,3 +1,4 @@
+#' @importFrom citeme path_
 #' @importFrom stats setNames
 fix_duplicate_git_config <- function(repo = ".") {
   current <- git_config(repo)

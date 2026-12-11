@@ -12,14 +12,24 @@ Defaults to \code{.}.}
 
 \item{verbose}{display some progress info while downloading}
 }
+\value{
+Invisible \code{TRUE} when the \code{gh-pages} branch was created.
+Invisible \code{FALSE} when the \code{gh-pages} branch already exists.
+}
 \description{
 Prepare a \code{gh-pages} branch with a place holder page
+}
+\examples{
+\dontrun{
+  prepare_ghpages(tempdir())
+}
 }
 \seealso{
 Other setup:
 \code{\link[=create_package]{create_package()}},
 \code{\link[=create_project]{create_project()}},
 \code{\link[=set_license]{set_license()}},
+\code{\link[=setup_branch_protection]{setup_branch_protection()}},
 \code{\link[=setup_package]{setup_package()}},
 \code{\link[=setup_project]{setup_project()}},
 \code{\link[=setup_source]{setup_source()}}

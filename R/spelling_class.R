@@ -10,7 +10,7 @@ spelling <- R6Class(
     #' @param language the default language.
     #' @param base_path the base path of the project
     #' @importFrom assertthat assert_that is.string noNA
-    #' @importFrom citeme validate_language
+    #' @importFrom citeme path_ validate_language
     #'
     initialize = function(language, base_path = ".") {
       assert_that(
@@ -110,7 +110,7 @@ spelling <- R6Class(
         get_language(private = private)
     },
     #' @field get_rd The Rd files within the project.
-    #'
+    #' @importFrom citeme path_
     get_rd = function() {
       if (!file_test("-d", path_(private$path, "man"))) {
         return(get_language(files = character(0), private = private))
@@ -137,6 +137,7 @@ spelling <- R6Class(
   )
 )
 
+#' @importFrom citeme path_
 get_language <- function(files, private) {
   if (length(files) == 0) {
     files <- data.frame(language = character(0), path = character(0))
@@ -184,7 +185,7 @@ get_language <- function(files, private) {
 }
 
 #' @importFrom assertthat has_name
-#' @importFrom citeme coalesce
+#' @importFrom citeme coalesce path_
 #' @importFrom rmarkdown yaml_front_matter
 #' @importFrom yaml read_yaml
 list_quarto_md <- function(quarto, root) {
@@ -246,7 +247,7 @@ change_language_interactive <- function(
   return(invisible(list(other = result$other, ignore = result$ignore)))
 }
 
-#' @importFrom citeme menu_first validate_language
+#' @importFrom citeme menu_first path_ validate_language
 #' @importFrom stats setNames
 change_language_interactive2 <- function(x, main, other_lang, base_path = ".") {
   first_path <- vapply(

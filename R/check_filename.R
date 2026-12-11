@@ -33,6 +33,11 @@
 #'
 #' @inheritParams read_checklist
 #' @export
+#' @return A `checklist` object.
+#' @examples
+#' \dontrun{
+#'   check_filename(tempdir())
+#' }
 #' @family both
 check_filename <- function(x = ".") {
   x <- read_checklist(x = x)
@@ -197,17 +202,4 @@ extract_dirs <- function(path) {
     paste(parts[1:i], collapse = "/")
   })
   return(dirs)
-}
-
-#' @importFrom gert git_ls
-list_project_files <- function(path) {
-  if (is_repository(path) && nrow(git_ls(repo = path)) > 0) {
-    files <- git_ls(repo = path)$path
-    dirs <- unique(unlist(lapply(files, extract_dirs)))
-  } else {
-    dirs <- list.dirs(path, recursive = TRUE, full.names = FALSE)
-    files <- list.files(path, recursive = TRUE, all.files = TRUE)
-  }
-  files <- files[!vapply(path_(path, files), is_symlink, logical(1))]
-  return(list(files = files, dirs = dirs))
 }

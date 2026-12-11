@@ -12,12 +12,19 @@ Defaults to \code{.}.}
 
 \item{...}{Additional arguments passed to \code{pak::pkg_install()}}
 }
+\value{
+Invisible \code{NULL}, called for its side effects.
+}
 \description{
 Install extra packages defined in \code{checklist.yml}
 }
+\examples{
+\dontrun{
+  install_pak(tempdir())
+}
+}
 \seealso{
 Other utils:
-\code{\link[=ask_rightsholder_funder]{ask_rightsholder_funder()}},
 \code{\link[=c_sort]{c_sort()}},
 \code{\link[=create_hexsticker]{create_hexsticker()}},
 \code{\link[=execshell]{execshell()}},

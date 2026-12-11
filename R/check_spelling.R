@@ -7,10 +7,20 @@
 #' or use a different language.
 #' Have a look at `vignette("spelling", package = "checklist")` for more
 #' details.
+#'
+#' This function uses the `hunspell` package to check for spelling mistakes.
+#' In case you need to use more languages, see the `hunspell` documentation on
+#' how to install additional dictionaries.
 #' @inheritParams read_checklist
 #' @inheritParams check_package
 #' @export
+#' @return A `checklist` object.
+#' @examples
+#' \dontrun{
+#'   check_spelling(tempdir())
+#' }
 #' @importFrom assertthat assert_that is.flag noNA
+#' @importFrom citeme path_
 #' @importFrom tools loadPkgRdMacros loadRdMacros
 #' @family both
 check_spelling <- function(x = ".", quiet = FALSE) {
@@ -87,6 +97,7 @@ check_spelling <- function(x = ".", quiet = FALSE) {
   return(x)
 }
 
+#' @importFrom citeme path_
 #' @importFrom hunspell dictionary
 spelling_wordlist <- function(lang = "en_GB", root = ".", package = FALSE) {
   path_("spelling", "inbo.dic") |>
@@ -164,7 +175,10 @@ spelling_check <- function(text, filename, wordlist, raw_text = text) {
         text = text,
         i = i,
         FUN = function(word, text, i) {
-          detect <- gregexpr(spelling_clean_problem(word), text[i])[[1]]
+          detect <- gregexpr(
+            spelling_clean_problem(word),
+            spelling_clean_problem(text[i])
+          )[[1]]
           if (min(detect) == -1) {
             return(list(data.frame(
               line = integer(0),
@@ -303,6 +317,7 @@ install_dictionary <- function(lang) {
   install_german(lang[!ok])
 }
 
+#' @importFrom citeme path_
 install_dutch <- function(lang) {
   if (length(grep("^nl", lang)) == 0) {
     return(FALSE)
@@ -333,6 +348,7 @@ install_dutch <- function(lang) {
   return(TRUE)
 }
 
+#' @importFrom citeme path_
 #' @importFrom utils unzip
 install_french <- function(lang) {
   if (length(grep("^fr", lang)) == 0) {
@@ -364,6 +380,7 @@ install_french <- function(lang) {
   return(TRUE)
 }
 
+#' @importFrom citeme path_
 #' @importFrom utils unzip
 install_german <- function(lang) {
   if (length(grep("^de", lang)) == 0) {

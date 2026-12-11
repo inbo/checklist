@@ -1,4 +1,5 @@
 .DS_Store
+.posit/assistant/plans
 .RData
 .Renviron
 .Rhistory

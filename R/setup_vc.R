@@ -1,4 +1,4 @@
-#' @importFrom citeme ask_yes_no
+#' @importFrom citeme ask_yes_no path_
 #' @importFrom gert git_add git_find git_init git_remote_add
 setup_vc <- function(path, url, use_vc, use_cc, use_cg) {
   if (!is_repository(path)) {

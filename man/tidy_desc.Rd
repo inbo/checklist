@@ -10,10 +10,19 @@ tidy_desc(x = ".")
 \item{x}{Either a \code{checklist} object or a path to the source code.
 Defaults to \code{.}.}
 }
+\value{
+The tidied \code{DESCRIPTION} as a \code{desc} object.
+The function also overwrites the \code{DESCRIPTION} file.
+}
 \description{
 A tidy \code{DESCRIPTION} uses a strict formatting and order of key-value pairs.
 This function reads the current \code{DESCRIPTION} and overwrites it with a tidy
 version.
+}
+\examples{
+\dontrun{
+  tidy_desc(tempdir())
+}
 }
 \seealso{
 Other package:

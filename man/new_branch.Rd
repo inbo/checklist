@@ -14,14 +14,22 @@ new_branch(branch, verbose = TRUE, checkout = TRUE, repo = ".")
 \item{checkout}{move HEAD to the newly created branch}
 
 \item{repo}{The path to the git repository. If the directory is not a
-repository, parent directories are considered (see \link[gert]{git_find}). To disable
+repository, parent directories are considered (see \code{\link[gert:git_find]{git_find()}}). To disable
 this search, provide the filepath protected with \code{\link[=I]{I()}}. When using this
 parameter, always explicitly call by name (i.e. \verb{repo = }) because future
 versions of gert may have additional parameters.}
 }
+\value{
+Invisible \code{NULL}, called for its side effects.
+}
 \description{
 This functions first runs \code{clean_git()}.
 Then it creates the new branch from the (updated) main branch.
+}
+\examples{
+\dontrun{
+  new_branch("feature", repo = tempdir())
+}
 }
 \seealso{
 Other git:

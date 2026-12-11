@@ -9,8 +9,17 @@ custom_dictionary(issues)
 \arguments{
 \item{issues}{The output of \code{check_spelling()}.}
 }
+\value{
+Invisible \code{NULL}, called for its side effects.
+}
 \description{
 Add words to custom dictionaries
+}
+\examples{
+\dontrun{
+  issues <- check_spelling(tempdir())
+  custom_dictionary(issues)
+}
 }
 \seealso{
 Other both:

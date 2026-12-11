@@ -6,7 +6,7 @@
 #' - an RStudio project file
 #' - a local git repository
 #' - an initial `NEWS.md` file
-#' - a template for an `README.Rmd`
+#' - a template for an `README.md`
 #' - set-up for automated checks and releases of the package using GitHub
 #'   Actions.
 #' - a code of conduct and contributing guidelines.

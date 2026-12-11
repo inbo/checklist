@@ -4,14 +4,25 @@
 #' Use this function when you want to start a new package.
 #' Please DO READ `vignette("getting_started")` before running this function.
 #'
+#' When the remote is on GitHub and a GitHub token is available, the function
+#' creates the GitHub repository and protects its default branch with
+#' `setup_branch_protection()`.
+#' Without a token, these GitHub steps are skipped.
+#'
 #' @template checklist_structure
 #'
 #' @param package Name of the new package.
 #' @param path Where to create the package directory.
 #' @export
+#' @return Invisible `NULL`, called for its side effects.
+#' @examples
+#' \dontrun{
+#'   create_package("mypackage", tempdir())
+#' }
 #' @importFrom assertthat assert_that is.flag is.string noNA
-#' @importFrom citeme ask_language individual2badge individual2df org_list
-#' @importFrom citeme org_list_from_url select_license ssh_http
+#' @importFrom citeme ask_keywords ask_language create_readme individual2badge
+#' @importFrom citeme individual2df org_list org_list_from_url  path_
+#' @importFrom citeme select_license ssh_http
 #' @importFrom desc description
 #' @importFrom gert git_add git_init
 #' @importFrom tools toTitleCase
@@ -44,6 +55,9 @@ create_package <- function(package, path = ".") {
   keywords <- ask_keywords()
   preferred_protocol() |>
     sprintf(package) -> git
+  create_github_repo(git = git)
+  setup_branch_protection(git = git, package = TRUE)
+
   org <- org_list_from_url(git)
   license <- select_license(org, type = "package")
   language <- ask_language(
@@ -62,13 +76,9 @@ create_package <- function(package, path = ".") {
 
   # add checklist.yml
   x <- checklist$new(x = path, package = TRUE, language = language)
-  x$set_ignore(c(".github", "LICENSE.md", "docs"))
+  x$set_ignore(c(".git", ".github", ".posit", "LICENSE.md", "docs"))
   write_checklist(x)
   git_add("checklist.yml", repo = repo)
-
-  # add organsation info
-  org$write(x = path)
-  git_add("organisation.yml", repo = repo)
 
   # create DESCRIPTION
   desc <- desc::description$new("!new")
@@ -88,6 +98,7 @@ create_package <- function(package, path = ".") {
   desc$set("RoxygenNote", installed.packages()["roxygen2", "Version"])
   desc$del("Maintainer")
   desc$write(path_(path, "DESCRIPTION"))
+  tidy_desc(x)
   git_add("DESCRIPTION", repo = repo)
 
   # create NAMESPACE
@@ -138,7 +149,7 @@ create_package <- function(package, path = ".") {
     writeLines(path_(path, "NEWS.md"))
   git_add("NEWS.md", repo = repo)
 
-  # add README.Rmd
+  # add README.md
   create_readme(
     path = path,
     org = org,
@@ -151,7 +162,7 @@ create_package <- function(package, path = ".") {
     license = license,
     type = "package"
   )
-  git_add("README.Rmd", repo = repo)
+  git_add("README.md", repo = repo)
 
   # add LICENSE.md
   set_license(x, license = license, org = org)
@@ -179,25 +190,13 @@ create_package <- function(package, path = ".") {
   dir.create(path_(path, target), recursive = TRUE, showWarnings = FALSE)
   insert_file(
     repo = repo,
-    filename = "check_on_branch.yml",
-    template = "package_template",
-    target = target
-  )
-  insert_file(
-    repo = repo,
-    filename = "check_on_main.yml",
+    filename = "checklist.yml",
     template = "package_template",
     target = target
   )
   insert_file(
     repo = repo,
     filename = "check_on_different_r_os.yml",
-    template = "package_template",
-    target = target
-  )
-  insert_file(
-    repo = repo,
-    filename = "release.yml",
     template = "package_template",
     target = target
   )
@@ -229,6 +228,7 @@ on_failure(valid_package_name) <- function(call, env) {
   paste(deparse(call$x), "is not a valid package name.")
 }
 
+#' @importFrom citeme path_
 #' @importFrom gert git_add
 insert_file <- function(repo, filename, template, target = ".", new_name) {
   if (missing(new_name)) {
@@ -258,24 +258,4 @@ append_communities <- function(desc, org) {
     return(desc)
   }
   desc$set("Config/citeme/communities", paste(communities, collapse = "; "))
-}
-
-ask_keywords <- function() {
-  repeat {
-    readline(prompt = "Enter one or more keywords separated by `;` ") |>
-      strsplit(";") |>
-      unlist() |>
-      gsub(pattern = "^\\s+", replacement = "") |>
-      gsub(pattern = "\\s+$", replacement = "") -> keywords
-    keywords <- keywords[keywords != ""]
-    if (length(keywords) > 0) {
-      break
-    }
-    warning(
-      "Please enter at least one keyword.",
-      immediate. = TRUE,
-      call. = FALSE
-    )
-  }
-  return(keywords)
 }

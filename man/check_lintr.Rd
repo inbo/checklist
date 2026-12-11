@@ -12,6 +12,9 @@ Defaults to \code{.}.}
 
 \item{quiet}{Whether to print check output during checking.}
 }
+\value{
+A \code{checklist} object.
+}
 \description{
 This functions does \href{https://en.wikipedia.org/wiki/Static_program_analysis}{static code analysis}.
 It relies on \code{\link[lintr:lint_package]{lintr::lint_package()}}.
@@ -28,6 +31,11 @@ If so, it uses this file.
 Otherwise it looks for a local \code{.lintr} file in the project directory.
 If this file is not present, it uses the default \code{.lintr} file provided
 with the \code{checklist} package.
+}
+\examples{
+\dontrun{
+  check_lintr(tempdir())
+}
 }
 \seealso{
 Other both:

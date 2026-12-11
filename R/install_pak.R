@@ -2,6 +2,11 @@
 #' @inheritParams read_checklist
 #' @param ... Additional arguments passed to `pak::pkg_install()`
 #' @export
+#' @return Invisible `NULL`, called for its side effects.
+#' @examples
+#' \dontrun{
+#'   install_pak(tempdir())
+#' }
 #' @family utils
 install_pak <- function(x = ".", ...) {
   x <- read_checklist(x = x)

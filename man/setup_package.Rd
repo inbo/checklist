@@ -10,6 +10,9 @@ setup_package(path = ".")
 \item{path}{The path to the package.
 Defaults to \code{"."}.}
 }
+\value{
+Invisible \code{NULL}, called for its side effects.
+}
 \description{
 Use this function when you have an existing package and you want to use the
 checklist functionality.
@@ -25,11 +28,16 @@ guidelines with GPL-3 or MIT license.
 \item an RStudio project file
 \item a local git repository
 \item an initial \code{NEWS.md} file
-\item a template for an \code{README.Rmd}
+\item a template for an \code{README.md}
 \item set-up for automated checks and releases of the package using GitHub
 Actions.
 \item a code of conduct and contributing guidelines.
 \item the set-up for a \code{pkgdown} website using the INBO corporate identity.
+}
+}
+\examples{
+\dontrun{
+  setup_package(tempdir())
 }
 }
 \seealso{
@@ -38,6 +46,7 @@ Other setup:
 \code{\link[=create_project]{create_project()}},
 \code{\link[=prepare_ghpages]{prepare_ghpages()}},
 \code{\link[=set_license]{set_license()}},
+\code{\link[=setup_branch_protection]{setup_branch_protection()}},
 \code{\link[=setup_project]{setup_project()}},
 \code{\link[=setup_source]{setup_source()}}
 }

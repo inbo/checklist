@@ -16,8 +16,17 @@ session.}
 
 \item{quiet}{Whether to print check output during checking.}
 }
+\value{
+An invisible \code{checklist} object.
+For packages, it returns the result of \code{check_package()}.
+}
 \description{
 Set or update the required checks via \code{setup_project()}.
+}
+\examples{
+\dontrun{
+  check_project(tempdir())
+}
 }
 \seealso{
 Other project:

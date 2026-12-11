@@ -14,6 +14,11 @@
 #' @importFrom gert git_fetch git_pull git_remote_list
 #' @importFrom withr defer
 #' @export
+#' @return Invisible `NULL`, called for its side effects.
+#' @examples
+#' \dontrun{
+#'   clean_git(tempdir())
+#' }
 #' @family git
 clean_git <- function(repo = ".", verbose = TRUE) {
   assert_that(is_workdir_clean(repo))

@@ -2,7 +2,14 @@
 #' @inheritParams read_checklist
 #' @inheritParams gert::git_fetch
 #' @export
+#' @return Invisible `TRUE` when the `gh-pages` branch was created.
+#' Invisible `FALSE` when the `gh-pages` branch already exists.
+#' @examples
+#' \dontrun{
+#'   prepare_ghpages(tempdir())
+#' }
 #' @importFrom assertthat assert_that
+#' @importFrom citeme path_
 #' @importFrom desc desc
 #' @importFrom gert git_add git_branch git_branch_checkout git_branch_exists
 #' @importFrom gert git_commit git_rm git_status

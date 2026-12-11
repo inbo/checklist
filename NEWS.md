@@ -1,3 +1,39 @@
+# checklist 0.7.0
+
+## Breaking changes
+
+* `ask_rightsholder_funder()` is removed.
+  Use `citeme::select_rightsholder_funder()` instead.
+* `create_readme()`, `project_maintainer()`, `ask_keywords()` and `path_()`
+  are now provided by the [`citeme`](https://github.com/inbo/citeme) package.
+* `create_project()` and `setup_project()` create a `README.md` instead of a
+  `README.Rmd`.
+
+## New functions
+
+* `setup_branch_protection()` creates or updates the branch protection ruleset
+  of the default branch on GitHub.
+
+## Other changes
+
+* `create_package()` and `create_project()` create the GitHub repository and
+  protect its default branch when a GitHub token is available.
+* The GitHub Action workflow is renamed to `checklist.yml` and pins actions by
+  their SHA.
+* `check_lintr()` no longer fails when `organisation.yml` has no `git` key
+  (#212).
+* `check_spelling()` fixes inconsistent behaviour (#191) and points to the
+  `hunspell` documentation for installing extra dictionaries (#210).
+* `setup_package()` no longer makes unexpected changes to `_pkgdown.yml`
+  (#188).
+* `list_project_files()` ignores deleted files.
+* Unit tests no longer fail when `cd` is not available (#215).
+* New vignette on setting up the integration between GitHub, Zenodo and ORCID
+  (#220).
+* Fix text scaling in `create_hexsticker()`.
+* `create_hexsticker()` handles svg icons containing single quotes.
+* Updated compatibility with `roxygen2` >= 8.1.0.
+
 # checklist 0.6.1
 
 * Improve bug report template
@@ -271,7 +307,7 @@
 # checklist 0.2.4
 
 * `check_description()` enforces a `Language` field with a valid
-  [ISO 639-3 code] (https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Languages/List_of_ISO_639-3_language_codes_(2019)).
+  [ISO 639-3 code](https://en.wikipedia.org/wiki/Wikipedia:WikiProject_Languages/List_of_ISO_639-3_language_codes_(2019)).
 * `create_package()` gains a required `language` argument.
   This adds the required `Language` field to the `DESCRIPTION`.
 * `checklist` objects gain an `update_keywords` method.
